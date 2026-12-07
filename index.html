@@ -169,8 +169,24 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 .cert span{padding:14px 16px 16px;font:400 21px/1.15 "Instrument Serif",serif}
 .cert small{display:block;font:13px Inter,sans-serif;color:var(--gold);margin-top:6px}
 .cert.soon{cursor:default}.cert.soon small{color:var(--mute)}
+.lsw{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:rgba(7,11,17,.5)}
+.lsw button{font:600 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);background:none;border:0;border-radius:999px;padding:0 13px;min-height:30px;cursor:pointer;transition:.25s}
+.lsw button:hover{color:var(--ink)}.lsw button[aria-pressed="true"]{background:var(--gold);color:#04110f}
+.lsw button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cshow{margin-top:44px}.cshow+.cshow{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:14px}.chead h3{margin:0 auto 0 0;font:400 30px/1 "Instrument Serif",serif}
+.cn{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-right:6px}.cshow.one .cbtn,.cshow.one .cn{display:none}
+.ctrack{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;overscroll-behavior-x:contain}
+.ctrack::-webkit-scrollbar{display:none}.ctrack>.cert{flex:0 0 min(340px,80%);scroll-snap-align:start}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+.lang .lhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.lang h3{font:400 40px/1 "Instrument Serif",serif}
+.lang b{font:400 64px/1 "Instrument Serif",serif;color:var(--gold);text-shadow:0 0 24px rgba(94,230,208,.35)}
+.cefr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:24px 0 16px}
+.cefr i{font:500 11px Inter,sans-serif;color:var(--mute);padding-top:10px;border-top:3px solid var(--line);text-align:center}
+.cefr i.on{border-color:var(--gold);color:var(--ink);box-shadow:0 -6px 12px -8px var(--gold)}
+.lang p{color:var(--mute)}
 .edu{grid-template-columns:minmax(0,1fr)}
-.edu .panel{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:0 28px;align-items:center}
+.edu .panel{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:0 28px;align-items:center}
 .edu .li{border:0;flex-direction:column;gap:4px}
 /* lightbox */
 #lb{max-width:min(92vw,980px);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#0a0f16;color:var(--ink);overflow:auto}
@@ -183,13 +199,13 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 @media(max-width:900px){
  .rail{display:none}main,footer{margin-left:0}
  .top{display:flex;position:sticky;top:0;z-index:6;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,8,13,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
- .top nav{display:flex;gap:4px;overflow-x:auto}.top nav a{flex:none;font-size:13px;color:var(--mute);text-decoration:none;padding:10px 8px}
+ .top nav{display:flex;gap:4px;overflow-x:auto;min-width:0;flex:1;margin:0 8px}.top .lsw{flex:none;align-self:center}.top nav a{flex:none;font-size:13px;color:var(--mute);text-decoration:none;padding:10px 8px}
  .about,.skills,.two{grid-template-columns:minmax(0,1fr)}
  .job{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media(max-width:900px){.job{grid-template-columns:minmax(0,1fr) 120px}.job .when{grid-column:1/-1}.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px;aspect-ratio:1}}
 @media(max-width:600px){
- .top .mark span{display:none}.top nav a:first-child{display:none}.certs{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.doc{flex-direction:row;align-items:center}.doc img{width:72px}
+ .top .mark span{display:none}.langs{grid-template-columns:minmax(0,1fr)}.top nav a:first-child{display:none}.certs{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.doc{flex-direction:row;align-items:center}.doc img{width:72px}
  .caps,.grid{grid-template-columns:minmax(0,1fr)}.cap{border:0;margin:0;border-bottom:1px solid var(--line)}
  .row{grid-template-columns:minmax(0,1fr);gap:8px}
  .hero-foot{flex-direction:column;align-items:start}.tag{text-align:left}
@@ -201,123 +217,144 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 <canvas id="gl" aria-hidden="true"></canvas><div class="vignette"></div>
 
 <aside class="rail">
- <a class="mark" href="#top"><img src="img/portrait.jpg" alt=""><span>Hassan Ghaffar<small>Software engineer, AI and automation</small></span></a>
+ <a class="mark" href="#top"><img src="img/portrait.jpg" alt=""><span>Hassan Ghaffar<small data-t="r.sub">Software engineer, AI and automation</small></span></a>
+ <div class="lsw" role="group" aria-label="Language / Sprache"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
  <nav id="nav">
-  <a href="#about">About</a><a href="#work">Projects</a><a href="#ai">AI projects</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#work" data-t="n.work">Projects</a><a href="#ai" data-t="n.ai">AI projects</a><a href="#experience" data-t="n.exp">Experience</a><a href="#skills" data-t="n.skills">Skills</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a>
  </nav>
  <div class="status">
-  <div><span class="dot"></span>Open to new roles</div>
-  <div>Based in Germany</div>
-  <a class="btn" href="https://hassan-ghaffar-portfolio.lovable.app/__l5e/assets-v1/1f23b533-10e8-4b79-9281-682cc5609562/Hassan_Ghaffar_CV.pdf">Resume ↗</a>
+  <div><span class="dot"></span><span data-t="s.open">Open to new roles</span></div>
+  <div data-t="s.based">Based in Germany</div>
+  <a class="btn" href="https://hassan-ghaffar-portfolio.lovable.app/__l5e/assets-v1/1f23b533-10e8-4b79-9281-682cc5609562/Hassan_Ghaffar_CV.pdf" data-t="s.cv">Resume ↗</a>
  </div>
 </aside>
 <header class="top"><a class="mark" href="#top"><img src="img/portrait.jpg" alt=""><span>Hassan Ghaffar</span></a>
- <nav><a href="#about">About</a><a href="#work">Projects</a><a href="#ai">AI</a><a href="#experience">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav></header>
+ <nav><a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#work" data-t="n.work">Projects</a><a href="#ai" data-t="n.ai2">AI</a><a href="#experience" data-t="n.exp">Experience</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a></nav>
+ <div class="lsw" role="group" aria-label="Language / Sprache"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div></header>
 
 <main>
 <section class="hero" id="top" data-shape="0">
  <div>
-  <span class="label rv">Software and forward deployed engineer in Germany</span>
-  <h1 class="serif rv">I build <em>AI agents</em> and the software around them.</h1>
-  <p class="lead rv">I have written production software for five years. At TenX my team built a lead-management platform that now runs in 900+ Faysal Bank branches. At Systems Limited I built LLM agents that automate reporting and approval work for clients such as PwC and Etisalat.</p>
-  <div class="ctas rv"><a class="btn gold" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+  <span class="label rv" data-t="h.label">Software and forward deployed engineer in Germany</span>
+  <h1 class="serif rv" data-t="h.h1">I build <em>AI agents</em> and the software around them.</h1>
+  <p class="lead rv" data-t="h.lead">I have written production software for five years. At TenX my team built a lead-management platform that now runs in 900+ Faysal Bank branches. At Systems Limited I built LLM agents that automate reporting and approval work for clients such as PwC and Etisalat.</p>
+  <div class="ctas rv"><a class="btn gold" href="#work" data-t="h.cta1">See my work</a><a class="btn" href="#contact" data-t="h.cta2">Get in touch</a></div>
  </div>
  <div class="hero-foot rv">
   <div class="stats">
-   <div><b>5 years</b>of production software</div>
-   <div><b>900+</b>Faysal Bank branches</div>
-   <div><b>3</b>Microsoft certifications</div>
+   <div data-t="h.s1"><b>5 years</b>of production software</div>
+   <div data-t="h.s2"><b>900+</b>Faysal Bank branches</div>
+   <div data-t="h.s3"><b>3</b>Microsoft certifications</div>
   </div>
  </div>
 </section>
 
 <section id="about" data-shape="0">
- <span class="label rv">About</span>
+ <span class="label rv" data-t="a.label">About</span>
  <div class="about">
-  <figure class="portrait rv"><img src="img/portrait.jpg" alt="Portrait of Hassan Ghaffar"><figcaption>Hassan Ghaffar<small>Based in Germany · open to new roles</small></figcaption></figure>
+  <figure class="portrait rv"><img src="img/portrait.jpg" alt="Portrait of Hassan Ghaffar"><figcaption>Hassan Ghaffar<small data-t="a.cap">Based in Germany · open to new roles</small></figcaption></figure>
   <div class="aboutcopy">
-  <p class="big serif rv">I wrote production code by hand for years before AI coding tools existed. Now I use that experience to build <em>agents</em> that hold up in production.</p>
+  <p class="big serif rv" data-t="a.big">I wrote production code by hand for years before AI coding tools existed. Now I use that experience to build <em>agents</em> that hold up in production.</p>
   <div class="panel rv">
-   <p>At Systems Limited, Pakistan's largest IT services company, I worked on process automation for <mark class="client">British American Tobacco</mark>, <mark class="client">IMPEL</mark>, <mark class="client">Etisalat</mark> and <mark class="client">PwC</mark>. Most of it used LLM agents, retrieval-augmented generation (RAG) and Microsoft Power Platform.</p>
-   <p>Before that I spent a little over three years at TenX, first as a software engineer and then as a senior software engineer. I wrote Angular, React, Node.js and Python, deployed to Azure and AWS with Docker and Kubernetes, and delivered projects for Adamjee Insurance and Faysal Bank.</p>
-   <p>I'm comfortable working directly with clients, and I look after what I ship once it is in production.</p>
+   <p data-t="a.p1">At Systems Limited, Pakistan's largest IT services company, I worked on process automation for <mark class="client">British American Tobacco</mark>, <mark class="client">IMPEL</mark>, <mark class="client">Etisalat</mark> and <mark class="client">PwC</mark>. Most of it used LLM agents, retrieval-augmented generation (RAG) and Microsoft Power Platform.</p>
+   <p data-t="a.p2">Before that I spent a little over three years at TenX, first as a software engineer and then as a senior software engineer. I wrote Angular, React, Node.js and Python, deployed to Azure and AWS with Docker and Kubernetes, and delivered projects for Adamjee Insurance and Faysal Bank.</p>
+   <p data-t="a.p3">I'm comfortable working directly with clients, and I look after what I ship once it is in production.</p>
   </div>
   </div>
- </div>
-</section>
-
-<section id="work" data-shape="1">
- <span class="label rv">Projects</span>
- <h2 class="serif rv">Selected <em>projects</em></h2>
- <div class="rows" id="rows"></div>
-</section>
-
-<section id="ai" data-shape="2">
- <span class="label rv">AI projects</span>
- <h2 class="serif rv">Things I've built <em>with LLMs</em></h2>
- <p class="lead rv">Client work and personal projects.</p>
- <div class="grid" id="aigrid"></div>
-</section>
-
-<section id="experience" data-shape="3">
- <span class="label rv">Experience, 2020 to today</span>
- <h2 class="serif rv">Work and <em>study</em></h2>
- <div class="tl">
-  <div class="tnode now rv"><b>Now</b><span>Open to new roles in Germany</span></div>
-  <article class="tnode uni rv"><div><b>TU Ilmenau</b><span class="where">Ilmenau, Germany</span></div><div class="role"><strong>M.Sc. Computer &amp; Systems Engineering</strong><span>Master's degree</span></div></article>
-  <article class="job rv"><div class="when"><b>Systems Limited</b>Lahore · Mar 2024 – Oct 2026</div>
-   <div><div class="role"><strong>Senior Consultant, Process Automation</strong><span>Mar 2024 – Oct 2026</span></div>
-   <p>Process automation for enterprise clients using LLM agents, RAG and Power Platform.</p></div>
-   <button class="doc" type="button" data-src="img/letter-systems.jpg" data-cap="Systems Limited experience letter"><img src="img/letter-systems.jpg" alt="Systems Limited experience letter"><span>Experience letter</span></button></article>
-  <article class="job rv"><div class="when"><b>TenX</b>Lahore · Dec 2020 – Mar 2024</div>
-   <div><div class="role"><strong>Senior Software Engineer</strong><span>Aug 2023 – Mar 2024</span></div>
-   <div class="role"><strong>Software Engineer</strong><span>Dec 2020 – Jul 2023</span></div>
-   <p>Full-stack development for banking and insurance clients, from design to cloud deployment.</p></div>
-   <button class="doc" type="button" data-src="img/letter-tenx.jpg" data-cap="TenX experience letter"><img src="img/letter-tenx.jpg" alt="TenX experience letter"><span>Experience letter</span></button></article>
-  <div class="tnode root rv"><b>Roots</b><span>B.Sc. Computer Science, NCBA&amp;E Lahore</span></div>
  </div>
 </section>
 
 <section id="certs" data-shape="1">
- <span class="label rv">Certifications</span>
- <h2 class="serif rv">Microsoft <em>certifications</em></h2>
- <p class="lead rv">Three associate-level certifications. Click one to see the certificate.</p>
- <div class="certs">
-  <button class="cert rv" type="button" data-src="img/cert-agents.jpg" data-cap="Azure AI Apps and Agents Developer Associate · earned Sep 2026"><img src="img/cert-agents.jpg" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate"><span>Azure AI Apps and Agents Developer<small>Associate · Sep 2026</small></span></button>
-  <button class="cert rv" type="button" data-src="img/cert-cloud.jpg" data-cap="Azure AI Cloud Developer Associate · earned Sep 2026"><img src="img/cert-cloud.jpg" alt="Microsoft Certified: Azure AI Cloud Developer Associate"><span>Azure AI Cloud Developer<small>Associate · Sep 2026</small></span></button>
-  <button class="cert rv" type="button" data-src="img/cert-power.jpg" data-cap="Power Platform Developer Associate · earned Nov 2025"><img src="img/cert-power.jpg" alt="Microsoft Certified: Power Platform Developer Associate"><span>Power Platform Developer<small>Associate · Nov 2025</small></span></button>
-  <div class="cert soon rv"><div class="ph">In progress</div><span>Claude Certified Architect<small>Anthropic</small></span></div>
+ <span class="label rv" data-t="c.label">Certifications</span>
+ <h2 class="serif rv" data-t="c.h">Certificates and <em>courses</em></h2>
+ <p class="lead rv" data-t="c.lead">Three Microsoft associate certifications on top, LinkedIn Learning courses below. Click a certificate to open it.</p>
+ <div class="cshow rv" id="ms">
+  <div class="chead"><h3>Microsoft</h3><span class="cn"></span><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
+  <div class="ctrack">
+   <button class="cert" type="button" data-src="img/cert-agents.jpg" data-cap="Azure AI Apps and Agents Developer Associate · earned Sep 2026" data-cap-de="Azure AI Apps and Agents Developer Associate · erworben Sep. 2026"><img src="img/cert-agents.jpg" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate"><span>Azure AI Apps and Agents Developer<small data-t="c.sep">Associate · Sep 2026</small></span></button>
+   <button class="cert" type="button" data-src="img/cert-cloud.jpg" data-cap="Azure AI Cloud Developer Associate · earned Sep 2026" data-cap-de="Azure AI Cloud Developer Associate · erworben Sep. 2026"><img src="img/cert-cloud.jpg" alt="Microsoft Certified: Azure AI Cloud Developer Associate"><span>Azure AI Cloud Developer<small data-t="c.sep">Associate · Sep 2026</small></span></button>
+   <button class="cert" type="button" data-src="img/cert-power.jpg" data-cap="Power Platform Developer Associate · earned Nov 2025" data-cap-de="Power Platform Developer Associate · erworben Nov. 2025"><img src="img/cert-power.jpg" alt="Microsoft Certified: Power Platform Developer Associate"><span>Power Platform Developer<small data-t="c.nov">Associate · Nov 2025</small></span></button>
+   <div class="cert soon"><div class="ph" data-t="c.prog">In progress</div><span>Claude Certified Architect<small>Anthropic</small></span></div>
+  </div>
+ </div>
+ <div class="cshow rv" id="ll">
+  <div class="chead"><h3>LinkedIn Learning</h3><span class="cn"></span><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
+  <div class="ctrack"></div>
+ </div>
+</section>
+
+<section id="work" data-shape="1">
+ <span class="label rv" data-t="w.label">Projects</span>
+ <h2 class="serif rv" data-t="w.h">Selected <em>projects</em></h2>
+ <div class="rows" id="rows"></div>
+</section>
+
+<section id="ai" data-shape="2">
+ <span class="label rv" data-t="ai.label">AI projects</span>
+ <h2 class="serif rv" data-t="ai.h">Things I've built <em>with LLMs</em></h2>
+ <p class="lead rv" data-t="ai.lead">Client work and personal projects.</p>
+ <div class="grid" id="aigrid"></div>
+</section>
+
+<section id="experience" data-shape="3">
+ <span class="label rv" data-t="e.label">Experience, 2020 to today</span>
+ <h2 class="serif rv" data-t="e.h">Work and <em>study</em></h2>
+ <div class="tl">
+  <div class="tnode now rv"><b data-t="e.now">Now</b><span data-t="e.nows">Open to new roles in Germany</span></div>
+  <article class="tnode uni rv"><div><b>TU Ilmenau</b><span class="where" data-t="e.ilm">Ilmenau, Germany</span></div><div class="role"><strong>M.Sc. Computer &amp; Systems Engineering</strong><span data-t="e.ms">Master's degree</span></div></article>
+  <article class="job rv"><div class="when" data-t="e.sw"><b>Systems Limited</b>Lahore · Mar 2024 – Oct 2026</div>
+   <div><div class="role"><strong>Senior Consultant, Process Automation</strong><span data-t="e.sd">Mar 2024 – Oct 2026</span></div>
+   <p data-t="e.sp">Process automation for enterprise clients using LLM agents, RAG and Power Platform.</p></div>
+   <button class="doc" type="button" data-src="img/letter-systems.jpg" data-cap="Systems Limited experience letter" data-cap-de="Arbeitszeugnis von Systems Limited"><img src="img/letter-systems.jpg" alt="Systems Limited experience letter"><span data-t="e.letter">Experience letter</span></button></article>
+  <article class="job rv"><div class="when" data-t="e.tw"><b>TenX</b>Lahore · Dec 2020 – Mar 2024</div>
+   <div><div class="role"><strong>Senior Software Engineer</strong><span data-t="e.td1">Aug 2023 – Mar 2024</span></div>
+   <div class="role"><strong>Software Engineer</strong><span data-t="e.td2">Dec 2020 – Jul 2023</span></div>
+   <p data-t="e.tp">Full-stack development for banking and insurance clients, from design to cloud deployment.</p></div>
+   <button class="doc" type="button" data-src="img/letter-tenx.jpg" data-cap="TenX experience letter" data-cap-de="Arbeitszeugnis von TenX"><img src="img/letter-tenx.jpg" alt="TenX experience letter"><span data-t="e.letter">Experience letter</span></button></article>
+  <div class="tnode root rv"><b data-t="e.root">Roots</b><span data-t="e.roots">B.Sc. Computer Science, NCBA&amp;E Lahore</span></div>
  </div>
 </section>
 
 <section id="skills" data-shape="3">
- <span class="label rv">Skills</span>
- <h2 class="serif rv">Tools I <em>use</em></h2>
+ <span class="label rv" data-t="k.label">Skills</span>
+ <h2 class="serif rv" data-t="k.h">Tools I <em>use</em></h2>
  <div class="skills" id="skillgrid"></div>
  <div class="two edu">
-  <div class="panel rv"><h3>Education</h3>
-   <div class="li"><div>M.Sc. Computer &amp; Systems Engineering<small>TU Ilmenau, Germany</small></div><em>Master's</em></div>
-   <div class="li"><div>B.Sc. Computer Science<small>NCBA&amp;E, Lahore</small></div><em>Bachelor's</em></div>
-   <div class="li"><div>English · German<small>C1 professional · B1</small></div><em>Languages</em></div>
+  <div class="panel rv"><h3 data-t="k.edu">Education</h3>
+   <div class="li"><div>M.Sc. Computer &amp; Systems Engineering<small data-t="e.ilm2">TU Ilmenau, Germany</small></div><em data-t="k.ma">Master's</em></div>
+   <div class="li"><div data-t="k.bsc">B.Sc. Computer Science<small>NCBA&amp;E, Lahore</small></div><em data-t="k.ba">Bachelor's</em></div>
   </div>
  </div>
 </section>
 
+<section id="languages" data-shape="3">
+ <span class="label rv" data-t="l.label">Languages</span>
+ <h2 class="serif rv" data-t="l.h">Languages I <em>speak</em></h2>
+ <div class="langs">
+  <div class="panel lang rv"><div class="lhead"><h3 data-t="l.en">English</h3><b>C1</b></div>
+   <div class="cefr" aria-hidden="true"><i class="on">A1</i><i class="on">A2</i><i class="on">B1</i><i class="on">B2</i><i class="on">C1</i><i>C2</i></div>
+   <p data-t="l.enp">Advanced. I have worked in English with clients and teams for five years.</p></div>
+  <div class="panel lang rv"><div class="lhead"><h3 data-t="l.de">German</h3><b>A2</b></div>
+   <div class="cefr" aria-hidden="true"><i class="on">A1</i><i class="on">A2</i><i>B1</i><i>B2</i><i>C1</i><i>C2</i></div>
+   <p data-t="l.dep">Elementary, and still learning.</p></div>
+ </div>
+</section>
+
 <section class="contact" id="contact" data-shape="4">
- <span class="label rv">Contact</span>
- <h2 class="serif rv">Hiring, or have a project in mind? <em>Email me.</em></h2>
+ <span class="label rv" data-t="ct.label">Contact</span>
+ <h2 class="serif rv" data-t="ct.h">Hiring, or have a project in mind? <em>Email me.</em></h2>
  <div class="links rv">
-  <a class="btn gold" href="mailto:hassanghaffar52230@gmail.com">Email me</a>
+  <a class="btn gold" href="mailto:hassanghaffar52230@gmail.com" data-t="ct.mail">Email me</a>
   <a class="btn" href="https://www.linkedin.com/in/hassan-ghaffar-6598a2b5/">LinkedIn ↗</a>
   <a class="btn" href="https://github.com/hassan52230">GitHub ↗</a>
   <a class="btn" href="https://www.instagram.com/hassan.shelbywalk/">Instagram ↗</a>
-  <a class="btn" href="https://hassan-ghaffar-portfolio.lovable.app/__l5e/assets-v1/1f23b533-10e8-4b79-9281-682cc5609562/Hassan_Ghaffar_CV.pdf">Resume ↗</a>
+  <a class="btn" href="https://hassan-ghaffar-portfolio.lovable.app/__l5e/assets-v1/1f23b533-10e8-4b79-9281-682cc5609562/Hassan_Ghaffar_CV.pdf" data-t="s.cv">Resume ↗</a>
  </div>
  <p class="mail rv">hassanghaffar52230@gmail.com · <a href="tel:+4915567885748">+49 1556 7885748</a></p>
 </section>
 </main>
-<dialog id="lb"><button class="x" type="button" aria-label="Close">Close ✕</button><img alt=""><p></p></dialog>
-<footer><span>© 2026 Hassan Ghaffar</span><span>Based in Germany</span></footer>
+<dialog id="lb"><button class="x" type="button" aria-label="Close" data-t="lb.x">Close ✕</button><img alt=""><p></p></dialog>
+<footer><span>© 2026 Hassan Ghaffar</span><span data-t="s.based">Based in Germany</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -337,32 +374,107 @@ const ai=[["IMPEL","AI web scraping platform","A low-code scraper. LLM agents wi
 ["Personal project","Call Pickle","An AI phone agent for restaurants. It answers delivery questions and takes orders from whatever menu it is given.","Voice agent"],
 ["Personal project","AI agent web scraper","An agent that drives a browser to scrape a website and extracts the data with tools.","Browser automation"]];
 const skills=[["AI & LLM","LLM agents,RAG,LangChain,OpenAI API,MCP,ChromaDB"],["Frontend","TypeScript,Angular,React,Next.js,Tailwind,Storybook,D3.js"],["Backend & data","Node.js,Python,FastAPI,PostgreSQL,MongoDB,Snowflake,Kafka,Azure Fabric"],["Cloud & DevOps","Azure,Azure Functions,AWS,Docker,Kubernetes,Terraform,GitHub Actions"]];
+const DE={
+'r.sub':'Softwareentwickler, KI und Automatisierung',
+'n.about':'Über mich','n.certs':'Zertifikate','n.work':'Projekte','n.ai':'KI-Projekte','n.ai2':'KI','n.exp':'Werdegang','n.skills':'Kenntnisse','n.lang':'Sprachen','n.contact':'Kontakt',
+'s.open':'Offen für neue Stellen','s.based':'Wohnhaft in Deutschland','s.cv':'Lebenslauf ↗',
+'h.label':'Software- und Forward Deployed Engineer in Deutschland',
+'h.h1':'Ich baue <em>KI-Agenten</em> und die Software drumherum.',
+'h.lead':'Ich entwickle seit fünf Jahren Software für den Produktivbetrieb. Bei TenX hat mein Team eine Lead-Management-Plattform gebaut, die heute in über 900 Filialen der Faysal Bank läuft. Bei Systems Limited habe ich LLM-Agenten entwickelt, die Reporting und Freigaben für Kunden wie PwC und Etisalat automatisieren.',
+'h.cta1':'Meine Projekte','h.cta2':'Kontakt aufnehmen',
+'h.s1':'<b>5 Jahre</b>Software im Produktivbetrieb','h.s2':'<b>900+</b>Filialen der Faysal Bank','h.s3':'<b>3</b>Microsoft-Zertifizierungen',
+'a.label':'Über mich','a.cap':'Wohnhaft in Deutschland · offen für neue Stellen',
+'a.big':'Ich habe jahrelang Produktionscode von Hand geschrieben, bevor es KI-Coding-Tools gab. Mit dieser Erfahrung baue ich heute <em>Agenten</em>, die im Produktivbetrieb bestehen.',
+'a.p1':'Bei Systems Limited, dem größten IT-Dienstleister Pakistans, habe ich Prozesse für <mark class="client">British American Tobacco</mark>, <mark class="client">IMPEL</mark>, <mark class="client">Etisalat</mark> und <mark class="client">PwC</mark> automatisiert. Meist mit LLM-Agenten, Retrieval-Augmented Generation (RAG) und Microsoft Power Platform.',
+'a.p2':'Davor war ich gut drei Jahre bei TenX, zuerst als Software Engineer, dann als Senior Software Engineer. Ich habe mit Angular, React, Node.js und Python gearbeitet, mit Docker und Kubernetes auf Azure und AWS deployt und Projekte für Adamjee Insurance und die Faysal Bank umgesetzt.',
+'a.p3':'Ich arbeite gern direkt mit Kunden und betreue das, was ich ausliefere, auch im laufenden Betrieb.',
+'c.label':'Zertifizierungen','c.h':'Zertifikate und <em>Kurse</em>',
+'c.lead':'Oben drei Microsoft-Zertifizierungen auf Associate-Niveau, unten meine LinkedIn-Learning-Kurse. Ein Klick öffnet das Zertifikat.',
+'c.sep':'Associate · Sep. 2026','c.nov':'Associate · Nov. 2025','c.prog':'In Arbeit','c.soon':'Folgt in Kürze','c.soons':'LinkedIn-Learning-Zertifikate<small>werden gerade ergänzt</small>',
+'w.label':'Projekte','w.h':'Ausgewählte <em>Projekte</em>',
+'ai.label':'KI-Projekte','ai.h':'Was ich <em>mit LLMs</em> gebaut habe','ai.lead':'Kundenprojekte und eigene Projekte.',
+'e.label':'Werdegang, 2020 bis heute','e.h':'Beruf und <em>Studium</em>','e.now':'Heute','e.nows':'Offen für neue Stellen in Deutschland',
+'e.ilm':'Ilmenau, Deutschland','e.ilm2':'TU Ilmenau, Deutschland','e.ms':'Masterstudium',
+'e.sw':'<b>Systems Limited</b>Lahore · März 2024 – Okt. 2026','e.sd':'März 2024 – Okt. 2026',
+'e.sp':'Prozessautomatisierung für Unternehmenskunden mit LLM-Agenten, RAG und Power Platform.',
+'e.letter':'Arbeitszeugnis',
+'e.tw':'<b>TenX</b>Lahore · Dez. 2020 – März 2024','e.td1':'Aug. 2023 – März 2024','e.td2':'Dez. 2020 – Juli 2023',
+'e.tp':'Full-Stack-Entwicklung für Banken und Versicherungen, vom Entwurf bis zum Cloud-Deployment.',
+'e.root':'Wurzeln','e.roots':'B.Sc. Informatik, NCBA&amp;E Lahore',
+'k.label':'Kenntnisse','k.h':'Meine <em>Werkzeuge</em>','k.edu':'Ausbildung','k.ma':'Master','k.ba':'Bachelor','k.bsc':'B.Sc. Informatik<small>NCBA&amp;E, Lahore</small>',
+'l.label':'Sprachen','l.h':'Sprachen, die ich <em>spreche</em>','l.en':'Englisch','l.de':'Deutsch',
+'l.enp':'Fortgeschritten. Ich arbeite seit fünf Jahren auf Englisch mit Kunden und Teams.','l.dep':'Grundkenntnisse, ich lerne weiter.',
+'ct.label':'Kontakt','ct.h':'Sie stellen ein oder haben ein Projekt? <em>Schreiben Sie mir.</em>','ct.mail':'E-Mail schreiben',
+'lb.x':'Schließen ✕','c360':'Bildschirm'};
+const workDE=[["Faysal Bank","Customer-360-Lead-Management","Ich habe ein siebenköpfiges Team geleitet, das diese Lead-Management-Plattform gebaut hat. Sie wurde in allen 900 Filialen eingeführt.","900 Filialen"],
+["Adamjee Insurance","KYC-Identitätsprüfung","Automatisiert Identitätsprüfungen und Datenabfragen, damit der Versicherer die regulatorischen Vorgaben erfüllt. Auf IIS in UAT und Produktion ausgerollt.","Regulatorik"],
+["Etisalat","Portal für Rückstellungen","Mehrstufige Freigaben und Teamnachrichten laufen jetzt über ein Portal. Der manuelle Aufwand sank um 50 %.","50 % weniger Handarbeit"],
+["British American Tobacco","Plattform für Preiselastizität","Ich habe rechenintensive Preisalgorithmen in Azure Functions verlagert und Plotly-Dashboards für die Analysten gebaut.","Azure Functions"],
+["PwC","Automatisiertes Finanzreporting","Das Finanzreporting für American Express läuft mit Python und Power Automate von Anfang bis Ende automatisch.","Power Automate"],
+["Eigenes Projekt","Reel Rally","Ein Marktplatz, auf dem Marken Creator für kurze Videos bezahlen. Marken starten Kampagnen und prüfen die Einreichungen.","Marktplatz"],
+["Eigenes Projekt","Lab Swipe","Studierende wischen durch Forschungsthemen, um eine Betreuung zu finden, führen eine Merkliste und verschicken persönliche E-Mails.","Matching"],
+["Uni-Projekt","Sudoku in x86-Assembler","Ein grafisches Sudoku für DOS, geschrieben in x86-Assembler im VGA-Modus 13h.","Assembler"]];
+const aiDE=[["IMPEL","KI-Plattform für Web-Scraping","Ein Low-Code-Scraper. LLM-Agenten mit Tool Calling lesen jede Website und ziehen die Daten heraus.","95 % Extraktionsgenauigkeit"],
+["Eigenes Projekt","Dokumentenassistent (RAG)","Ein Chatbot für interne PDFs. Er zerlegt sie in Abschnitte, speichert Embeddings in ChromaDB und antwortet anhand der passenden Stellen.","RAG, ChromaDB"],
+["Power Platform","Copilot für Dataverse","Microsoft Copilot in einer Power-Apps-Lösung. Man stellt Fragen in Alltagssprache und bekommt Antworten aus festgelegten Dataverse-Tabellen.","Copilot, Dataverse"],
+["Eigenes Projekt","Rechnungen und Belege auslesen","Liest PDFs, Scans und Handyfotos und erkennt Lieferant, Datum, Positionen, Steuer und Summen. Stimmen die Summen nicht, gibt es einen zweiten Versuch, danach prüft ein Mensch. Freigegebene Ergebnisse gehen als CSV raus.","Manuelle Prüfung"],
+["Eigenes Projekt","Call Pickle","Ein KI-Telefonagent für Restaurants. Er beantwortet Fragen zur Lieferung und nimmt Bestellungen nach der jeweiligen Speisekarte an.","Sprachagent"],
+["Eigenes Projekt","KI-Agent für Web-Scraping","Ein Agent, der einen Browser steuert, eine Website durchsucht und die Daten mit Tools extrahiert.","Browser-Automatisierung"]];
+const skillsDE=["KI & LLM","Frontend","Backend & Daten","Cloud & DevOps"];
+const c360DE=["Customer 360: alle Daten, Salden, Produkte und Beschwerden eines Kunden auf einen Blick (Kundendaten unkenntlich gemacht)","Aktuelle Produkte und Services als Karten","Dashboard zur Leistungssteuerung der Kundenbetreuer","Dashboard für die Vertriebsleitung mit Einlagenmix und Trends","Dashboard für tägliche Zu- und Abflüsse"];
+// LinkedIn Learning certificates: [image, course, date EN, date DE]
+const ll=[];
+let lang='en';try{if(localStorage.getItem('lang')==='de')lang='de'}catch(e){}
+const onLang=[];
 const $=s=>document.querySelector(s);
 const c360=[["img/c360-customer.jpg","Customer 360: one view of a customer's details, balances, products and complaints (customer data blurred)"],["img/c360-products.jpg","Current products and services, shown as cards"],["img/c360-performance.jpg","Performance management dashboard for relationship officers"],["img/c360-distribution.jpg","Distribution head dashboard with deposit mix and trends"],["img/c360-flows.jpg","Daily inflow and outflow dashboard"]];
 const c360html=`<div class="c360" tabindex="-1"><div class="stage"><div class="ring">${c360.map((c,i)=>`<button class="slide" type="button" data-i="${i}" aria-label="${c[1]}"><img src="${c[0]}" alt="${c[1]}" loading="lazy"></button>`).join('')}</div></div>
 <div class="cctl"><button type="button" class="cbtn" data-d="-1" aria-label="Previous screen">←</button><p class="ccap" aria-live="polite"></p><span class="cnum"></span><button type="button" class="cbtn" data-d="1" aria-label="Next screen">→</button></div></div>`;
-$('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who">${w[0]}</div><h3>${w[1]}</h3><div><p>${w[2]}</p><span class="chip">${w[3]}</span></div>${i?'':c360html}</article>`).join('');
-$('#aigrid').innerHTML=ai.map(w=>`<article class="card rv"><div class="who">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p><div class="fact">${w[3]}</div></article>`).join('');
-$('#skillgrid').innerHTML=skills.map(s=>`<div class="panel rv"><h3>${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+workDE.forEach((w,i)=>w.forEach((x,j)=>DE[`w${i}.${j}`]=x));aiDE.forEach((w,i)=>w.forEach((x,j)=>DE[`a${i}.${j}`]=x));skillsDE.forEach((x,i)=>DE['sk'+i]=x);
+$('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div><p data-t="w${i}.2">${w[2]}</p><span class="chip" data-t="w${i}.3">${w[3]}</span></div>${i?'':c360html}</article>`).join('');
+$('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact" data-t="a${i}.3">${w[3]}</div></article>`).join('');
+$('#ll .ctrack').innerHTML=ll.length?ll.map(c=>`<button class="cert" type="button" data-src="${c[0]}" data-cap="${c[1]} · LinkedIn Learning · ${c[2]}" data-cap-de="${c[1]} · LinkedIn Learning · ${c[3]}"><img src="${c[0]}" alt="LinkedIn Learning: ${c[1]}" loading="lazy"><span>${c[1]}<small>${c[2]}</small></span></button>`).join(''):`<div class="cert soon"><div class="ph" data-t="c.soon">Coming soon</div><span data-t="c.soons">LinkedIn Learning certificates<small>being added</small></span></div>`;
+$('#skillgrid').innerHTML=skills.map((s,i)=>`<div class="panel rv"><h3 data-t="sk${i}">${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 const lb=$('#lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
-document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{lbImg.src=b.dataset.src;lbImg.alt=b.dataset.cap;lbCap.textContent=b.dataset.cap;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+const capOf=k=>lang==='de'?c360DE[k]:c360[k][1];
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{const c=lang==='de'&&b.dataset.capDe||b.dataset.cap;lbImg.src=b.dataset.src;lbImg.alt=c;lbCap.textContent=c;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
 lb.querySelector('.x').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 {const box=$('.c360'),ring=box.querySelector('.ring'),slides=[...box.querySelectorAll('.slide')],n=slides.length,cap=box.querySelector('.ccap'),num=box.querySelector('.cnum');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let pos=0,timer=null,hover=false,seen=false,R=0;
  const cur=()=>((pos%n)+n)%n;
  function layout(){const w=slides[0].offsetWidth;R=Math.round(w/2/Math.tan(Math.PI/n))+40;slides.forEach((el,k)=>el.style.transform=`rotateY(${k*360/n}deg) translateZ(${R}px)`);show()}
- function show(){ring.style.transform=`translateZ(${-R}px) rotateY(${-pos*360/n}deg)`;const c=cur();slides.forEach((el,k)=>{el.classList.toggle('on',k===c);el.tabIndex=k===c?0:-1});cap.textContent=c360[c][1];num.textContent=`${c+1} / ${n}`}
+ function show(){ring.style.transform=`translateZ(${-R}px) rotateY(${-pos*360/n}deg)`;const c=cur();slides.forEach((el,k)=>{el.classList.toggle('on',k===c);el.tabIndex=k===c?0:-1});cap.textContent=capOf(c);num.textContent=`${c+1} / ${n}`}
  function go(d){pos+=d;show()}
  function auto(){clearInterval(timer);if(still)return;timer=setInterval(()=>{if(!hover&&seen&&!lb.open)go(1)},3800)}
- slides.forEach(el=>el.addEventListener('click',()=>{const k=+el.dataset.i,c=cur();if(k===c){lbImg.src=c360[k][0];lbImg.alt=c360[k][1];lbCap.textContent=c360[k][1];try{lb.showModal()}catch(e){lb.setAttribute('open','')}}else{let d=(k-c+n)%n;if(d>n/2)d-=n;go(d)}auto()}));
+ slides.forEach(el=>el.addEventListener('click',()=>{const k=+el.dataset.i,c=cur();if(k===c){lbImg.src=c360[k][0];lbImg.alt=capOf(k);lbCap.textContent=capOf(k);try{lb.showModal()}catch(e){lb.setAttribute('open','')}}else{let d=(k-c+n)%n;if(d>n/2)d-=n;go(d)}auto()}));
  box.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.d);auto()}));
  box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);auto()}if(e.key==='ArrowLeft'){go(-1);auto()}});
  box.addEventListener('pointerenter',()=>hover=true);box.addEventListener('pointerleave',()=>hover=false);
  let sx=null;box.querySelector('.stage').addEventListener('pointerdown',e=>sx=e.clientX);box.querySelector('.stage').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){go(e.clientX<sx?1:-1);auto()}sx=null});
  const cio=new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.3});cio.observe(box);
- const cro=new ResizeObserver(layout);cro.observe(box);layout();auto()}
+ const cro=new ResizeObserver(layout);cro.observe(box);layout();auto();onLang.push(show)}
+// certificate slideshows
+document.querySelectorAll('.cshow').forEach(box=>{const tr=box.querySelector('.ctrack'),cards=[...tr.children],n=cards.length,cn=box.querySelector('.cn'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let hover=false,seen=false;
+ box.classList.toggle('one',n<2);
+ const atEnd=()=>tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-4;
+ const idx=()=>{if(atEnd())return n-1;let b=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-tr.scrollLeft);if(d<bd){bd=d;b=i}});return b};
+ const count=()=>cn.textContent=`${idx()+1} / ${n}`;
+ function go(d){let i=idx()+d;if(d>0&&atEnd())i=0;if(i<0)i=n-1;tr.scrollTo({left:cards[i].offsetLeft-2,behavior:still?'auto':'smooth'})}
+ box.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+ tr.addEventListener('scroll',count,{passive:true});count();
+ box.addEventListener('pointerenter',()=>hover=true);box.addEventListener('pointerleave',()=>hover=false);
+ box.addEventListener('focusin',()=>hover=true);box.addEventListener('focusout',()=>hover=false);
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(box);
+ if(!still&&n>1)setInterval(()=>{if(seen&&!hover&&!lb.open&&!document.hidden)go(1)},4200)});
+// language switch
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=l==='de'&&DE[el.dataset.t]!==undefined?DE[el.dataset.t]:el.dataset.en});
+ document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ try{localStorage.setItem('lang',l)}catch(e){}onLang.forEach(f=>f())}
+document.querySelectorAll('.lsw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(lang);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';revealObs.observe(el)});
