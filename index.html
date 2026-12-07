@@ -176,8 +176,18 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 .cshow{margin-top:44px}.cshow+.cshow{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
 .chead{display:flex;align-items:center;gap:10px;margin-bottom:14px}.chead h3{margin:0 auto 0 0;font:400 30px/1 "Instrument Serif",serif}
 .cn{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-right:6px}.cshow.one .cbtn,.cshow.one .cn{display:none}
-.ctrack{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;overscroll-behavior-x:contain}
-.ctrack::-webkit-scrollbar{display:none}.ctrack>.cert{flex:0 0 min(340px,80%);scroll-snap-align:start}
+.ctrack{overflow:hidden;padding:6px 0 10px;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.cstrip{display:flex;gap:14px;width:max-content;will-change:transform}.cshow.one .cstrip{width:auto}
+.cshow .cert{flex:0 0 220px;cursor:default;user-select:none}.cshow .cert:hover{transform:none}
+.cshow .thumb{display:block;width:100%;padding:0;border:0;background:#111a24;cursor:zoom-in;overflow:hidden}
+.cshow .cert img,.cshow .cert .ph{aspect-ratio:1.55;-webkit-user-drag:none;transition:transform .5s}.cshow .thumb:hover img{transform:scale(1.05)}
+.cshow .thumb:focus-visible,.open:focus-visible,.lcert:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.cmeta{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}.cmeta b{font:400 18px/1.15 "Instrument Serif",serif}
+.cmeta small{margin-top:5px!important;font-size:12px!important}
+.open{margin-top:auto;padding-top:10px;font-size:12px;color:var(--mute);text-decoration:none;align-self:flex-start}.open:hover{color:var(--gold)}
+.cert.course .ph{display:flex;flex-direction:column;gap:8px;font:500 12px Inter,sans-serif;letter-spacing:.04em;color:var(--mute);background:radial-gradient(circle at 30% 20%,rgba(94,230,208,.16),transparent 60%),#0d1620;place-content:center}
+.cert.course .ph i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:16px;box-shadow:0 0 16px rgba(94,230,208,.3)}
+.lcert{margin-top:16px;font-size:13px}
 .langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
 .lang .lhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.lang h3{font:400 40px/1 "Instrument Serif",serif}
 .lang b{font:400 64px/1 "Instrument Serif",serif;color:var(--gold);text-shadow:0 0 24px rgba(94,230,208,.35)}
@@ -267,19 +277,28 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 <section id="certs" data-shape="1">
  <span class="label rv" data-t="c.label">Certifications</span>
  <h2 class="serif rv" data-t="c.h">Certificates and <em>courses</em></h2>
- <p class="lead rv" data-t="c.lead">Three Microsoft associate certifications on top, LinkedIn Learning courses below. Click a certificate to open it.</p>
+ <p class="lead rv" data-t="c.lead">Microsoft certifications on top. LinkedIn Learning courses and my IELTS result below. Click a certificate to see it full size.</p>
  <div class="cshow rv" id="ms">
-  <div class="chead"><h3>Microsoft</h3><span class="cn"></span><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
-  <div class="ctrack">
-   <button class="cert" type="button" data-src="img/cert-agents.jpg" data-cap="Azure AI Apps and Agents Developer Associate · earned Sep 2026" data-cap-de="Azure AI Apps and Agents Developer Associate · erworben Sep. 2026"><img src="img/cert-agents.jpg" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate"><span>Azure AI Apps and Agents Developer<small data-t="c.sep">Associate · Sep 2026</small></span></button>
-   <button class="cert" type="button" data-src="img/cert-cloud.jpg" data-cap="Azure AI Cloud Developer Associate · earned Sep 2026" data-cap-de="Azure AI Cloud Developer Associate · erworben Sep. 2026"><img src="img/cert-cloud.jpg" alt="Microsoft Certified: Azure AI Cloud Developer Associate"><span>Azure AI Cloud Developer<small data-t="c.sep">Associate · Sep 2026</small></span></button>
-   <button class="cert" type="button" data-src="img/cert-power.jpg" data-cap="Power Platform Developer Associate · earned Nov 2025" data-cap-de="Power Platform Developer Associate · erworben Nov. 2025"><img src="img/cert-power.jpg" alt="Microsoft Certified: Power Platform Developer Associate"><span>Power Platform Developer<small data-t="c.nov">Associate · Nov 2025</small></span></button>
-   <div class="cert soon"><div class="ph" data-t="c.prog">In progress</div><span>Claude Certified Architect<small>Anthropic</small></span></div>
-  </div>
+  <div class="chead"><h3>Microsoft</h3><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
+  <div class="ctrack"><div class="cstrip">
+   <div class="cert"><button class="thumb" type="button" data-src="img/cert-agents.jpg" data-cap="Microsoft Certified: Azure AI Apps and Agents Developer Associate" data-cap-de="Microsoft Certified: Azure AI Apps and Agents Developer Associate" aria-label="Microsoft Certified: Azure AI Apps and Agents Developer Associate"><img src="img/cert-agents.jpg" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate" loading="lazy"></button><div class="cmeta"><b>Azure AI Apps and Agents Developer</b><small>Microsoft · Associate</small><a class="open" href="img/cert-agents.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
+   <div class="cert"><button class="thumb" type="button" data-src="img/cert-cloud.jpg" data-cap="Microsoft Certified: Azure AI Cloud Developer Associate" data-cap-de="Microsoft Certified: Azure AI Cloud Developer Associate" aria-label="Microsoft Certified: Azure AI Cloud Developer Associate"><img src="img/cert-cloud.jpg" alt="Microsoft Certified: Azure AI Cloud Developer Associate" loading="lazy"></button><div class="cmeta"><b>Azure AI Cloud Developer</b><small>Microsoft · Associate</small><a class="open" href="img/cert-cloud.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
+   <div class="cert"><button class="thumb" type="button" data-src="img/cert-power.jpg" data-cap="Microsoft Certified: Power Platform Developer Associate" data-cap-de="Microsoft Certified: Power Platform Developer Associate" aria-label="Microsoft Certified: Power Platform Developer Associate"><img src="img/cert-power.jpg" alt="Microsoft Certified: Power Platform Developer Associate" loading="lazy"></button><div class="cmeta"><b>Power Platform Developer</b><small>Microsoft · Associate</small><a class="open" href="img/cert-power.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
+   <div class="cert soon"><div class="ph" data-t="c.prog">In progress</div><div class="cmeta"><b>Claude Certified Architect</b><small>Anthropic</small></div></div>
+  </div></div>
  </div>
  <div class="cshow rv" id="ll">
-  <div class="chead"><h3>LinkedIn Learning</h3><span class="cn"></span><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
-  <div class="ctrack"></div>
+  <div class="chead"><h3>LinkedIn Learning · IELTS</h3><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
+  <div class="ctrack"><div class="cstrip">
+   <div class="cert"><button class="thumb" type="button" data-src="img/cert-ielts.jpg" data-cap="IELTS Academic · overall band 7.0, CEFR C1 · British Council (personal details hidden)" data-cap-de="IELTS Academic · Gesamtergebnis 7.0, GER C1 · British Council (persönliche Daten verdeckt)" aria-label="IELTS Academic test report, band 7.0, C1"><img src="img/cert-ielts.jpg" alt="IELTS Academic test report, band 7.0, C1" loading="lazy" style="object-position:center top"></button><div class="cmeta"><b>IELTS Academic (C1)</b><small>British Council · Band 7.0</small><a class="open" href="img/cert-ielts.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Using Python for Automation</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Level Up: Advanced SQL</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Node.js Essential Training</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Local AI: Build a RAG Model from Scratch with Open-Source Tools</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Micro Front-End Architecture with React</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Hands-On AI: Build a Generative Language Model from Scratch</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Angular: Building Large Applications</b><small>LinkedIn Learning</small></div></div>
+  </div></div>
  </div>
 </section>
 
@@ -333,7 +352,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
  <div class="langs">
   <div class="panel lang rv"><div class="lhead"><h3 data-t="l.en">English</h3><b>C1</b></div>
    <div class="cefr" aria-hidden="true"><i class="on">A1</i><i class="on">A2</i><i class="on">B1</i><i class="on">B2</i><i class="on">C1</i><i>C2</i></div>
-   <p data-t="l.enp">Advanced. I have worked in English with clients and teams for five years.</p></div>
+   <p data-t="l.enp">Advanced. I have worked in English with clients and teams for five years.</p><button class="btn lcert" type="button" data-src="img/cert-ielts.jpg" data-cap="IELTS Academic · overall band 7.0, CEFR C1 · British Council (personal details hidden)" data-cap-de="IELTS Academic · Gesamtergebnis 7.0, GER C1 · British Council (persönliche Daten verdeckt)" data-t="l.ielts">IELTS Academic 7.0 · View certificate</button></div>
   <div class="panel lang rv"><div class="lhead"><h3 data-t="l.de">German</h3><b>A2</b></div>
    <div class="cefr" aria-hidden="true"><i class="on">A1</i><i class="on">A2</i><i>B1</i><i>B2</i><i>C1</i><i>C2</i></div>
    <p data-t="l.dep">Elementary, and still learning.</p></div>
@@ -389,7 +408,7 @@ const DE={
 'a.p2':'Davor war ich gut drei Jahre bei TenX, zuerst als Software Engineer, dann als Senior Software Engineer. Ich habe mit Angular, React, Node.js und Python gearbeitet, mit Docker und Kubernetes auf Azure und AWS deployt und Projekte für Adamjee Insurance und die Faysal Bank umgesetzt.',
 'a.p3':'Ich arbeite gern direkt mit Kunden und betreue das, was ich ausliefere, auch im laufenden Betrieb.',
 'c.label':'Zertifizierungen','c.h':'Zertifikate und <em>Kurse</em>',
-'c.lead':'Oben drei Microsoft-Zertifizierungen auf Associate-Niveau, unten meine LinkedIn-Learning-Kurse. Ein Klick öffnet das Zertifikat.',
+'c.lead':'Oben die Microsoft-Zertifizierungen, darunter LinkedIn-Learning-Kurse und mein IELTS-Ergebnis. Ein Klick zeigt das Zertifikat in voller Größe.','c.open':'Bild öffnen ↗','l.ielts':'IELTS Academic 7.0 · Zertifikat ansehen',
 'c.sep':'Associate · Sep. 2026','c.nov':'Associate · Nov. 2025','c.prog':'In Arbeit','c.soon':'Folgt in Kürze','c.soons':'LinkedIn-Learning-Zertifikate<small>werden gerade ergänzt</small>',
 'w.label':'Projekte','w.h':'Ausgewählte <em>Projekte</em>',
 'ai.label':'KI-Projekte','ai.h':'Was ich <em>mit LLMs</em> gebaut habe','ai.lead':'Kundenprojekte und eigene Projekte.',
@@ -422,8 +441,6 @@ const aiDE=[["IMPEL","KI-Plattform für Web-Scraping","Ein Low-Code-Scraper. LLM
 ["Eigenes Projekt","KI-Agent für Web-Scraping","Ein Agent, der einen Browser steuert, eine Website durchsucht und die Daten mit Tools extrahiert.","Browser-Automatisierung"]];
 const skillsDE=["KI & LLM","Frontend","Backend & Daten","Cloud & DevOps"];
 const c360DE=["Customer 360: alle Daten, Salden, Produkte und Beschwerden eines Kunden auf einen Blick (Kundendaten unkenntlich gemacht)","Aktuelle Produkte und Services als Karten","Dashboard zur Leistungssteuerung der Kundenbetreuer","Dashboard für die Vertriebsleitung mit Einlagenmix und Trends","Dashboard für tägliche Zu- und Abflüsse"];
-// LinkedIn Learning certificates: [image, course, date EN, date DE]
-const ll=[];
 let lang='en';try{if(localStorage.getItem('lang')==='de')lang='de'}catch(e){}
 const onLang=[];
 const $=s=>document.querySelector(s);
@@ -433,12 +450,12 @@ const c360html=`<div class="c360" tabindex="-1"><div class="stage"><div class="r
 workDE.forEach((w,i)=>w.forEach((x,j)=>DE[`w${i}.${j}`]=x));aiDE.forEach((w,i)=>w.forEach((x,j)=>DE[`a${i}.${j}`]=x));skillsDE.forEach((x,i)=>DE['sk'+i]=x);
 $('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div><p data-t="w${i}.2">${w[2]}</p><span class="chip" data-t="w${i}.3">${w[3]}</span></div>${i?'':c360html}</article>`).join('');
 $('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact" data-t="a${i}.3">${w[3]}</div></article>`).join('');
-$('#ll .ctrack').innerHTML=ll.length?ll.map(c=>`<button class="cert" type="button" data-src="${c[0]}" data-cap="${c[1]} · LinkedIn Learning · ${c[2]}" data-cap-de="${c[1]} · LinkedIn Learning · ${c[3]}"><img src="${c[0]}" alt="LinkedIn Learning: ${c[1]}" loading="lazy"><span>${c[1]}<small>${c[2]}</small></span></button>`).join(''):`<div class="cert soon"><div class="ph" data-t="c.soon">Coming soon</div><span data-t="c.soons">LinkedIn Learning certificates<small>being added</small></span></div>`;
 $('#skillgrid').innerHTML=skills.map((s,i)=>`<div class="panel rv"><h3 data-t="sk${i}">${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 const lb=$('#lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
+let drag={moved:false};
 const capOf=k=>lang==='de'?c360DE[k]:c360[k][1];
-document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{const c=lang==='de'&&b.dataset.capDe||b.dataset.cap;lbImg.src=b.dataset.src;lbImg.alt=c;lbCap.textContent=c;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b||drag.moved)return;const c=lang==='de'&&b.dataset.capDe||b.dataset.cap;lbImg.src=b.dataset.src;lbImg.alt=c;lbCap.textContent=c;try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
 lb.querySelector('.x').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 {const box=$('.c360'),ring=box.querySelector('.ring'),slides=[...box.querySelectorAll('.slide')],n=slides.length,cap=box.querySelector('.ccap'),num=box.querySelector('.cnum');
@@ -455,19 +472,26 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
  let sx=null;box.querySelector('.stage').addEventListener('pointerdown',e=>sx=e.clientX);box.querySelector('.stage').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){go(e.clientX<sx?1:-1);auto()}sx=null});
  const cio=new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.3});cio.observe(box);
  const cro=new ResizeObserver(layout);cro.observe(box);layout();auto();onLang.push(show)}
-// certificate slideshows
-document.querySelectorAll('.cshow').forEach(box=>{const tr=box.querySelector('.ctrack'),cards=[...tr.children],n=cards.length,cn=box.querySelector('.cn'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let hover=false,seen=false;
- box.classList.toggle('one',n<2);
- const atEnd=()=>tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-4;
- const idx=()=>{if(atEnd())return n-1;let b=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-tr.scrollLeft);if(d<bd){bd=d;b=i}});return b};
- const count=()=>cn.textContent=`${idx()+1} / ${n}`;
- function go(d){let i=idx()+d;if(d>0&&atEnd())i=0;if(i<0)i=n-1;tr.scrollTo({left:cards[i].offsetLeft-2,behavior:still?'auto':'smooth'})}
- box.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
- tr.addEventListener('scroll',count,{passive:true});count();
- box.addEventListener('pointerenter',()=>hover=true);box.addEventListener('pointerleave',()=>hover=false);
+// certificate rows: continuous glide, arrows step one card, drag or swipe to move
+document.querySelectorAll('.cshow').forEach(box=>{const tr=box.querySelector('.ctrack'),strip=box.querySelector('.cstrip'),orig=[...strip.children],n=orig.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(n<2){box.classList.add('one');return}
+ for(let s=0;s<2;s++)orig.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('button,a').forEach(e=>e.tabIndex=-1);strip.appendChild(k)});
+ let x=0,v=0,tgt=null,setW=1,step=1,hover=false,seen=false,last=0,d=null;const speed=still?0:26;
+ const measure=()=>{const c=strip.children;setW=c[n].offsetLeft-c[0].offsetLeft;step=c[1].offsetLeft-c[0].offsetLeft};
+ new ResizeObserver(measure).observe(tr);measure();
+ function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(d){}else if(tgt!==null){const k=1-Math.exp(-dt*7);x+=(tgt-x)*k;if(Math.abs(tgt-x)<.3){x=tgt;tgt=null}}
+  else{const want=hover?0:speed;v+=(want-v)*(1-Math.exp(-dt*3));x+=v*dt}
+  if(x>=setW){x-=setW;if(tgt!==null)tgt-=setW}if(x<0){x+=setW;if(tgt!==null)tgt+=setW}
+  strip.style.transform=`translate3d(${-x}px,0,0)`;if(seen)requestAnimationFrame(frame)}
+ new IntersectionObserver(es=>{const was=seen;seen=es[0].isIntersecting;if(seen&&!was){last=performance.now();requestAnimationFrame(frame)}}).observe(box);
+ box.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{const from=tgt??x;tgt=Math.round(from/step+ +b.dataset.d)*step;v=0}));
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});box.addEventListener('pointerleave',()=>hover=false);
  box.addEventListener('focusin',()=>hover=true);box.addEventListener('focusout',()=>hover=false);
- new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(box);
- if(!still&&n>1)setInterval(()=>{if(seen&&!hover&&!lb.open&&!document.hidden)go(1)},4200)});
+ tr.addEventListener('pointerdown',e=>{d={x0:e.clientX,s:x};drag.moved=false;tgt=null;v=0});
+ tr.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x0;if(Math.abs(dx)>6&&!drag.moved){drag.moved=true;tr.setPointerCapture(e.pointerId)}if(drag.moved)x=d.s-dx});
+ const up=()=>{if(!d)return;d=null;if(drag.moved){tgt=Math.round(x/step)*step;setTimeout(()=>drag.moved=false,0)}};
+ tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up)});
 // language switch
 function setLang(l){lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-t]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=l==='de'&&DE[el.dataset.t]!==undefined?DE[el.dataset.t]:el.dataset.en});
