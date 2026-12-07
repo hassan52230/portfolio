@@ -126,7 +126,8 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(230,237,243,.03)}
+.chips span{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:6px 12px 6px 10px;transition:.25s;border-radius:999px;border:1px solid var(--line);background:rgba(230,237,243,.03)}
+.chips img{width:16px;height:16px;flex:none;object-fit:contain}.chips span:hover{border-color:rgba(94,230,208,.45);background:rgba(94,230,208,.06)}
 .panel h3{font:400 26px/1.1 "Instrument Serif",serif;margin:0}
 /* edu + certs */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
@@ -392,7 +393,7 @@ const ai=[["IMPEL","AI web scraping platform","A low-code scraper. LLM agents wi
 ["Personal project","Invoice and receipt extraction","Reads PDFs, scans and phone photos and extracts the vendor, dates, line items, tax and totals. If the totals don't add up it tries again, and if that fails a person reviews it. Approved results export to CSV.","Human review"],
 ["Personal project","Call Pickle","An AI phone agent for restaurants. It answers delivery questions and takes orders from whatever menu it is given.","Voice agent"],
 ["Personal project","AI agent web scraper","An agent that drives a browser to scrape a website and extracts the data with tools.","Browser automation"]];
-const skills=[["AI & LLM","LLM agents,RAG,LangChain,OpenAI API,MCP,ChromaDB"],["Frontend","TypeScript,Angular,React,Next.js,Tailwind,Storybook,D3.js"],["Backend & data","Node.js,Python,FastAPI,PostgreSQL,MongoDB,Snowflake,Kafka,Azure Fabric"],["Cloud & DevOps","Azure,Azure Functions,AWS,Docker,Kubernetes,Terraform,GitHub Actions"]];
+const skills=[["AI & LLM","LLM agents,RAG,LangChain,LangGraph,OpenAI API,Azure OpenAI,MCP,Embeddings,Vector databases,ChromaDB,Hugging Face,Tool calling,Prompt engineering"],["Frontend","TypeScript,Angular,React,Next.js,Tailwind,Storybook,D3.js"],["Backend & data","Node.js,Python,FastAPI,PostgreSQL,MongoDB,Snowflake,Kafka,Azure Fabric"],["Cloud & DevOps","Azure,Azure Functions,AWS,Docker,Kubernetes,Terraform,GitHub Actions"]];
 const DE={
 'r.sub':'Softwareentwickler, KI und Automatisierung',
 'n.about':'Über mich','n.certs':'Zertifikate','n.work':'Projekte','n.ai':'KI-Projekte','n.ai2':'KI','n.exp':'Werdegang','n.skills':'Kenntnisse','n.lang':'Sprachen','n.contact':'Kontakt',
@@ -443,6 +444,10 @@ const skillsDE=["KI & LLM","Frontend","Backend & Daten","Cloud & DevOps"];
 const c360DE=["Customer 360: alle Daten, Salden, Produkte und Beschwerden eines Kunden auf einen Blick (Kundendaten unkenntlich gemacht)","Aktuelle Produkte und Services als Karten","Dashboard zur Leistungssteuerung der Kundenbetreuer","Dashboard für die Vertriebsleitung mit Einlagenmix und Trends","Dashboard für tägliche Zu- und Abflüsse"];
 let lang='en';try{if(localStorage.getItem('lang')==='de')lang='de'}catch(e){}
 const onLang=[];
+const ico={"LLM agents":"agents","RAG":"rag","LangChain":"langchain","LangGraph":"langgraph","OpenAI API":"openai","Azure OpenAI":"microsoftazure","MCP":"modelcontextprotocol","Embeddings":"embeddings","Vector databases":"vectordb","ChromaDB":"chroma","Hugging Face":"huggingface","Tool calling":"toolcalling","Prompt engineering":"prompt",
+"TypeScript":"typescript","Angular":"angular","React":"react","Next.js":"nextdotjs","Tailwind":"tailwindcss","Storybook":"storybook","D3.js":"d3",
+"Node.js":"nodedotjs","Python":"python","FastAPI":"fastapi","PostgreSQL":"postgresql","MongoDB":"mongodb","Snowflake":"snowflake","Kafka":"apachekafka","Azure Fabric":"fabric",
+"Azure":"microsoftazure","Azure Functions":"azurefunctions","AWS":"amazonaws","Docker":"docker","Kubernetes":"kubernetes","Terraform":"terraform","GitHub Actions":"githubactions"};
 const $=s=>document.querySelector(s);
 const c360=[["img/c360-customer.jpg","Customer 360: one view of a customer's details, balances, products and complaints (customer data blurred)"],["img/c360-products.jpg","Current products and services, shown as cards"],["img/c360-performance.jpg","Performance management dashboard for relationship officers"],["img/c360-distribution.jpg","Distribution head dashboard with deposit mix and trends"],["img/c360-flows.jpg","Daily inflow and outflow dashboard"]];
 const c360html=`<div class="c360" tabindex="-1"><div class="stage"><div class="ring">${c360.map((c,i)=>`<button class="slide" type="button" data-i="${i}" aria-label="${c[1]}"><img src="${c[0]}" alt="${c[1]}" loading="lazy"></button>`).join('')}</div></div>
@@ -450,7 +455,7 @@ const c360html=`<div class="c360" tabindex="-1"><div class="stage"><div class="r
 workDE.forEach((w,i)=>w.forEach((x,j)=>DE[`w${i}.${j}`]=x));aiDE.forEach((w,i)=>w.forEach((x,j)=>DE[`a${i}.${j}`]=x));skillsDE.forEach((x,i)=>DE['sk'+i]=x);
 $('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div><p data-t="w${i}.2">${w[2]}</p><span class="chip" data-t="w${i}.3">${w[3]}</span></div>${i?'':c360html}</article>`).join('');
 $('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact" data-t="a${i}.3">${w[3]}</div></article>`).join('');
-$('#skillgrid').innerHTML=skills.map((s,i)=>`<div class="panel rv"><h3 data-t="sk${i}">${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('#skillgrid').innerHTML=skills.map((s,i)=>`<div class="panel rv"><h3 data-t="sk${i}">${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${ico[x]?`<img src="img/icons/${ico[x]}.svg" alt="" width="16" height="16" loading="lazy">`:''}${x}</span>`).join('')}</div></div>`).join('');
 
 const lb=$('#lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
 let drag={moved:false};
