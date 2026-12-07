@@ -21,6 +21,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 a{color:inherit}
 em{font-style:italic;color:var(--gold)}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+#hallo{position:fixed;left:0;top:0;z-index:3;pointer-events:none;visibility:hidden}
+#hallo span{display:block;font:italic 400 clamp(28px,3vw,40px)/1 "Instrument Serif",serif;color:#04110f;background:var(--gold);padding:12px 22px 14px;border-radius:24px 24px 4px 24px;box-shadow:0 0 48px rgba(94,230,208,.5);transform-origin:100% 100%;transform:scale(.3);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+#hallo.on{visibility:visible}#hallo.on span{transform:scale(1);opacity:1}
+@media(max-width:900px){#hallo{left:auto;right:18px;top:78px;transform:none!important}#hallo span{border-radius:24px 4px 24px 24px;transform-origin:100% 0}}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 65% 40%,transparent 40%,rgba(5,8,13,.85) 100%)}
 /* rail */
@@ -44,7 +48,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .top{display:none}
 /* content */
 main{position:relative;z-index:2;margin-left:232px}
-section{padding:clamp(72px,10vw,140px) clamp(20px,6vw,88px);max-width:1240px}
+section{padding:clamp(72px,10vw,140px) clamp(20px,6vw,88px);max-width:1240px;margin-inline:auto}
 .label{display:block;font-size:13px;color:var(--mute);margin-bottom:18px}
 .label::before{content:"";display:inline-block;width:22px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}
 h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:balance}
@@ -140,7 +144,7 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .mail{margin-top:28px;color:var(--mute);font-size:15px}
 .mail a{color:var(--ink)}
-footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw,88px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px,6vw,88px),calc((100% - 1240px)/2 + clamp(20px,6vw,88px)));border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -225,7 +229,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas><div class="vignette"></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="hallo" aria-hidden="true"><span>Hallo!</span></div><div class="vignette"></div>
 
 <aside class="rail">
  <a class="mark" href="#top"><img src="img/portrait.jpg" alt=""><span>Hassan Ghaffar<small data-t="r.sub">Software engineer, AI and automation</small></span></a>
@@ -254,7 +258,6 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
  <div class="hero-foot rv">
   <div class="stats">
    <div data-t="h.s1"><b>5 years</b>of production software</div>
-   <div data-t="h.s2"><b>900+</b>Faysal Bank branches</div>
    <div data-t="h.s3"><b>3</b>Microsoft certifications</div>
   </div>
  </div>
@@ -402,7 +405,7 @@ const DE={
 'h.h1':'Ich baue <em>KI-Agenten</em> und die Software drumherum.',
 'h.lead':'Ich entwickle seit fünf Jahren Software für den Produktivbetrieb. Bei TenX hat mein Team eine Lead-Management-Plattform gebaut, die heute in über 900 Filialen der Faysal Bank läuft. Bei Systems Limited habe ich LLM-Agenten entwickelt, die Reporting und Freigaben für Kunden wie PwC und Etisalat automatisieren.',
 'h.cta1':'Meine Projekte','h.cta2':'Kontakt aufnehmen',
-'h.s1':'<b>5 Jahre</b>Software im Produktivbetrieb','h.s2':'<b>900+</b>Filialen der Faysal Bank','h.s3':'<b>3</b>Microsoft-Zertifizierungen',
+'h.s1':'<b>5 Jahre</b>Software im Produktivbetrieb','h.s3':'<b>3</b>Microsoft-Zertifizierungen',
 'a.label':'Über mich','a.cap':'Wohnhaft in Deutschland · offen für neue Stellen',
 'a.big':'Ich habe jahrelang Produktionscode von Hand geschrieben, bevor es KI-Coding-Tools gab. Mit dieser Erfahrung baue ich heute <em>Agenten</em>, die im Produktivbetrieb bestehen.',
 'a.p1':'Bei Systems Limited, dem größten IT-Dienstleister Pakistans, habe ich Prozesse für <mark class="client">British American Tobacco</mark>, <mark class="client">IMPEL</mark>, <mark class="client">Etisalat</mark> und <mark class="client">PwC</mark> automatisiert. Meist mit LLM-Agenten, Retrieval-Augmented Generation (RAG) und Microsoft Power Platform.',
@@ -666,7 +669,14 @@ const pts=new THREE.Points(geo,mat),grp=new THREE.Group();grp.add(pts);scene.add
 let W=0,H=0;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();uni.uPx.value=Math.min(devicePixelRatio,2)*Math.min(1.4,Math.max(.8,H/800))}
 const ro=new ResizeObserver(resize);ro.observe(document.documentElement);resize();
 const mouse={x:0,y:0,sx:0,sy:0,t:-1e9};addEventListener('pointermove',e=>{mouse.x=e.clientX/W*2-1;mouse.y=e.clientY/H*2-1;mouse.t=performance.now()});
-const mv3=new THREE.Vector3(),mdir=new THREE.Vector3();
+const mv3=new THREE.Vector3(),mdir=new THREE.Vector3(),hv=new THREE.Vector3(),hal=$('#hallo');
+// first visit: the head greets the visitor with "Hallo!" (bubble + German voice where the browser allows it)
+let talkT=-1,spoke=false,first=false;try{first=!localStorage.getItem('hallo')}catch(e){}
+function speak(){if(spoke||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance('Hallo!');u.lang='de-DE';u.rate=.95;u.pitch=.8;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;u.onstart=()=>{spoke=true};speechSynthesis.speak(u)}catch(e){}}
+function greet(){if(target!==0)return;talkT=performance.now();hal.classList.add('on');speak();setTimeout(()=>hal.classList.remove('on'),3200)}
+if(first){try{localStorage.setItem('hallo','1')}catch(e){}setTimeout(greet,1400);
+ const again=()=>{removeEventListener('pointerdown',again);removeEventListener('keydown',again);if(!spoke&&scrollY<innerHeight*.6){greet()}};
+ setTimeout(()=>{addEventListener('pointerdown',again);addEventListener('keydown',again)},1600)}
 
 let cur=0,from=new Float32Array(pos),t0=-1,spin=0,last=performance.now();
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -686,6 +696,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uni.uTime.va
  mv3.set(mouse.x,-mouse.y,.5).unproject(cam);mdir.copy(mv3).sub(cam.position).normalize();mv3.copy(cam.position).addScaledVector(mdir,-cam.position.z/mdir.z);
  grp.updateMatrixWorld();grp.worldToLocal(mv3);mv3.z=.6;uni.uMouse.value.copy(mv3);
  uni.uMStr.value+=((!reduce&&now-mouse.t<2500?1:0)-uni.uMStr.value)*.06;
+ const talking=talkT>0&&now-talkT<1400;grp.scale.y*=talking&&!reduce?1+Math.abs(Math.sin((now-talkT)/70))*.025:1;
+ if(wide&&hal.classList.contains('on')){hv.set(-.35,-.1,.85);grp.localToWorld(hv);hv.project(cam);const x=(hv.x*.5+.5)*W,y=(-hv.y*.5+.5)*H;hal.style.transform=`translate(${x}px,${y}px) translate(-100%,-100%)`}
  renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
