@@ -14,7 +14,7 @@
    COLOUR near-black ground, warm bone ink, one champagne-gold accent for italic words and live points
    TYPE   Instrument Serif for headlines (italic accents), Inter for text
    LAYOUT fixed left rail, content column over the canvas, rows not boxes */
-:root{color-scheme:dark;--bg:#07080a;--ink:#ece7de;--mute:#8d897f;--line:rgba(236,231,222,.12);--gold:#e2b860;--panel:rgba(10,11,14,.62)}
+:root{color-scheme:dark;--bg:#05080d;--ink:#e6edf3;--mute:#7d8b99;--line:rgba(230,237,243,.12);--gold:#5ee6d0;--panel:rgba(7,11,17,.62)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -22,24 +22,24 @@ a{color:inherit}
 em{font-style:italic;color:var(--gold)}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 65% 40%,transparent 40%,rgba(7,8,10,.85) 100%)}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 65% 40%,transparent 40%,rgba(5,8,13,.85) 100%)}
 /* rail */
-.rail{position:fixed;inset:0 auto 0 0;width:232px;z-index:5;display:flex;flex-direction:column;gap:28px;padding:28px 24px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(7,8,10,.9),rgba(7,8,10,.6));backdrop-filter:blur(10px)}
+.rail{position:fixed;inset:0 auto 0 0;width:232px;z-index:5;display:flex;flex-direction:column;gap:28px;padding:28px 24px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(5,8,13,.9),rgba(5,8,13,.6));backdrop-filter:blur(10px)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none}
 .mark b{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;font:italic 20px "Instrument Serif",serif;color:var(--gold)}
 .mark img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:1px solid var(--gold);flex:none}
 .mark span{font-size:14px;line-height:1.25}.mark small{display:block;color:var(--mute);font-size:12px}
 .rail nav{display:flex;flex-direction:column;gap:2px}
 .rail nav a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--mute);font-size:14px;transition:.25s}
-.rail nav a:hover,.rail nav a.on{color:var(--ink);background:rgba(236,231,222,.06)}
+.rail nav a:hover,.rail nav a.on{color:var(--ink);background:rgba(230,237,243,.06)}
 .rail nav a.on::after{content:"";width:6px;height:6px;margin:auto 0;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .status{margin-top:auto;font-size:13px;color:var(--mute);display:grid;gap:12px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 4px rgba(123,216,143,.15);margin-right:8px;animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(123,216,143,0)}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:500;transition:.25s;background:rgba(236,231,222,.03)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:500;transition:.25s;background:rgba(230,237,243,.03)}
 .btn:hover{border-color:var(--ink)}
-.btn.gold{background:var(--gold);color:#16120a;border-color:var(--gold)}
-.btn.gold:hover{background:#f0cd7f}
+.btn.gold{background:var(--gold);color:#03130f;border-color:var(--gold)}
+.btn.gold:hover{background:#8cf0e0}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .top{display:none}
 /* content */
@@ -64,9 +64,9 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .about .big{font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin:0}
 .panel{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px)}
-.panel p{margin:0 0 16px;color:#cfcac0}.panel p:last-child{margin:0}
+.panel p{margin:0 0 16px;color:#c3ced8}.panel p:last-child{margin:0}
 .panel strong{color:var(--ink);font-weight:500}
-.client{color:var(--gold);background:linear-gradient(transparent 62%,rgba(226,184,96,.22) 62%);padding:0 2px;border-radius:2px;font-weight:500;white-space:nowrap}
+.client{color:var(--gold);background:linear-gradient(transparent 62%,rgba(94,230,208,.22) 62%);padding:0 2px;border-radius:2px;font-weight:500;white-space:nowrap}
 /* capabilities */
 .caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
 .cap{padding:26px 22px 8px 0;border-right:1px solid var(--line);margin-right:22px}
@@ -77,28 +77,28 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 /* work */
 .rows{margin-top:44px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .35s}
-.row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,184,96,.07),transparent 70%);opacity:0;transition:.35s;pointer-events:none}
+.row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,230,208,.07),transparent 70%);opacity:0;transition:.35s;pointer-events:none}
 .row:hover{padding-left:14px}.row:hover::before{opacity:1}
 .row .who{font-size:13px;color:var(--mute)}
 .row h3{font:400 clamp(26px,2.8vw,36px)/1.08 "Instrument Serif",serif;margin:0}
-.row p{margin:0;color:#c4bfb5;font-size:15px}
-.row .chip{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold);border:1px solid rgba(226,184,96,.35);border-radius:999px;padding:3px 10px}
+.row p{margin:0;color:#afbcc8;font-size:15px}
+.row .chip{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold);border:1px solid rgba(94,230,208,.35);border-radius:999px;padding:3px 10px}
 /* ai grid */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
 .card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:.35s;min-height:250px}
-.card:hover{border-color:rgba(226,184,96,.5);transform:translateY(-4px)}
+.card:hover{border-color:rgba(94,230,208,.5);transform:translateY(-4px)}
 .card .who{font-size:13px;color:var(--mute)}
 .card h3{font:400 28px/1.08 "Instrument Serif",serif;margin:0}
-.card p{margin:0;color:#c4bfb5;font-size:15px}
+.card p{margin:0;color:#afbcc8;font-size:15px}
 .card .fact{margin-top:auto;font-size:13px;color:var(--gold)}
 /* experience */
 .tl{margin-top:44px;display:grid;gap:22px;position:relative;padding-left:clamp(64px,15vw,210px)}
 .treecv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .tl>.job,.tl>.tnode{position:relative;z-index:1}
-.tnode{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding:18px 24px;border-radius:14px;border:1px dashed rgba(226,184,96,.4);background:rgba(10,11,14,.55);backdrop-filter:blur(10px)}
+.tnode{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding:18px 24px;border-radius:14px;border:1px dashed rgba(94,230,208,.4);background:rgba(7,11,17,.55);backdrop-filter:blur(10px)}
 .tnode b{font:italic 400 26px/1.1 "Instrument Serif",serif;color:var(--gold)}
 .tnode span{color:var(--mute);font-size:14px}
-.tnode.uni{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 28px;align-items:center;padding:24px 28px;border-style:solid;border-color:rgba(226,184,96,.3)}
+.tnode.uni{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 28px;align-items:center;padding:24px 28px;border-style:solid;border-color:rgba(94,230,208,.3)}
 .tnode.uni b{font-size:30px;display:block}.tnode.uni .where{display:block;margin-top:4px}
 .tnode.uni .role{border:0;padding:0}
 @media(max-width:900px){.tnode.uni{grid-template-columns:minmax(0,1fr)}}
@@ -108,11 +108,11 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .role{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
 .role:last-child{border:0}
 .role span{color:var(--mute);font-size:14px;white-space:nowrap}
-.job p{color:#c4bfb5;font-size:15px;margin:12px 0 0}
+.job p{color:#afbcc8;font-size:15px;margin:12px 0 0}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(236,231,222,.03)}
+.chips span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(230,237,243,.03)}
 .panel h3{font:400 26px/1.1 "Instrument Serif",serif;margin:0}
 /* edu + certs */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
@@ -129,19 +129,19 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.nogl .vignette{background:radial-gradient(80% 60% at 70% 30%,rgba(226,184,96,.12),transparent 70%)}
+.nogl .vignette{background:radial-gradient(80% 60% at 70% 30%,rgba(94,230,208,.12),transparent 70%)}
 /* portrait */
 .about{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
 .aboutcopy{display:grid;gap:28px}
-.portrait{margin:0;position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#111}
+.portrait{margin:0;position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#0b1118}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:40% 20%;transition:transform 1.2s}
-.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,8,10,.85));pointer-events:none}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,8,13,.85));pointer-events:none}
 .portrait:hover img{transform:scale(1.03)}
 .portrait figcaption{position:absolute;left:20px;bottom:18px;z-index:1;font:italic 26px/1.1 "Instrument Serif",serif}
 .portrait figcaption small{display:block;font:13px Inter,sans-serif;color:var(--mute);margin-top:4px}
 /* letters */
 .job{grid-template-columns:minmax(0,220px) minmax(0,1fr) 150px}
-.doc,.cert{font:inherit;color:inherit;cursor:zoom-in;padding:0;border:1px solid var(--line);border-radius:12px;background:#111;overflow:hidden;text-align:left;transition:.3s}
+.doc,.cert{font:inherit;color:inherit;cursor:zoom-in;padding:0;border:1px solid var(--line);border-radius:12px;background:#0b1118;overflow:hidden;text-align:left;transition:.3s}
 .doc{display:flex;flex-direction:column;align-self:start}
 .doc img{display:block;width:100%;aspect-ratio:.71;object-fit:cover;object-position:top;filter:brightness(.92)}
 .doc span{font-size:12px;padding:8px 10px;color:var(--gold)}
@@ -150,7 +150,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 /* certificates */
 .certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
 .cert{display:flex;flex-direction:column;background:var(--panel);backdrop-filter:blur(14px)}
-.cert img,.cert .ph{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;background:#1c1c1c}
+.cert img,.cert .ph{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;background:#111a24}
 .cert .ph{display:grid;place-items:center;font:italic 26px "Instrument Serif",serif;color:var(--mute);border-bottom:1px dashed var(--line)}
 .cert span{padding:14px 16px 16px;font:400 21px/1.15 "Instrument Serif",serif}
 .cert small{display:block;font:13px Inter,sans-serif;color:var(--gold);margin-top:6px}
@@ -159,16 +159,16 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px clamp(20px,6vw
 .edu .panel{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:0 28px;align-items:center}
 .edu .li{border:0;flex-direction:column;gap:4px}
 /* lightbox */
-#lb{max-width:min(92vw,980px);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#0d0e11;color:var(--ink);overflow:auto}
-#lb::backdrop{background:rgba(3,3,5,.82);backdrop-filter:blur(6px)}
+#lb{max-width:min(92vw,980px);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:#0a0f16;color:var(--ink);overflow:auto}
+#lb::backdrop{background:rgba(2,4,8,.82);backdrop-filter:blur(6px)}
 #lb img{display:block;max-width:100%;max-height:calc(92vh - 64px);margin:auto}
 #lb p{margin:0;padding:12px 18px;font-size:14px;color:var(--mute)}
-#lb .x{position:sticky;top:0;float:right;margin:10px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(13,14,17,.9);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+#lb .x{position:sticky;top:0;float:right;margin:10px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(8,12,18,.9);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
 @media(max-width:1100px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.edu .panel{grid-template-columns:minmax(0,1fr)}.edu .li{border-bottom:1px solid var(--line)}}
 @media(max-width:1100px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.cap:nth-child(2){border:0;margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .who{grid-column:1/-1}}
 @media(max-width:900px){
  .rail{display:none}main,footer{margin-left:0}
- .top{display:flex;position:sticky;top:0;z-index:6;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(7,8,10,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+ .top{display:flex;position:sticky;top:0;z-index:6;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(5,8,13,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
  .top nav{display:flex;gap:4px;overflow-x:auto}.top nav a{flex:none;font-size:13px;color:var(--mute);text-decoration:none;padding:10px 8px}
  .about,.skills,.two{grid-template-columns:minmax(0,1fr)}
  .job{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -378,10 +378,10 @@ function draw(now){const t=now/1000,dt=Math.min(.05,t-lastT||0);lastT=t;
  if(vis&&grow<1)grow=Math.min(1,grow+dt/2.6);
  cx.clearRect(0,0,TW,TH);cx.globalCompositeOperation='lighter';
  for(const p of P){if(p.g>grow)continue;const front=Math.max(0,1-(grow-p.g)/.06);const a=Math.min(1,p.a*(.75+.25*Math.sin(t*2+p.ph))+front*.8);
-  cx.fillStyle=p.gold||front>.2?`rgba(242,192,105,${a})`:`rgba(236,231,222,${a*.8})`;cx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
+  cx.fillStyle=p.gold||front>.2?`rgba(120,240,222,${a})`:`rgba(230,237,243,${a*.8})`;cx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
  if(grow>=1){for(const f of flow){const L=f.p.poly[f.p.poly.length-1][2];f.d+=f.v*dt;if(f.d>L){f.d=0;f.p=paths[(rnd()*paths.length)|0]}
-   for(let k=0;k<7;k++){const d=f.p.rev?L-(f.d-k*4):f.d-k*4;if(d<0||d>L)continue;const q=at(f.p.poly,d),r=k?1.6-k*.18:2.4;cx.fillStyle=`rgba(255,${200-k*8},${120-k*10},${(1-k/7)*.9})`;cx.beginPath();cx.arc(q[0],q[1],r,0,6.283);cx.fill()}}}
- for(const n of tips){if(grow<.95)break;const pr=reduce?0:(Math.sin(t*2.4+n.y)*.5+.5);cx.fillStyle='rgba(242,192,105,.95)';cx.beginPath();cx.arc(n.x,n.y,3.2,0,6.283);cx.fill();cx.strokeStyle=`rgba(242,192,105,${.6-pr*.5})`;cx.lineWidth=1;cx.beginPath();cx.arc(n.x,n.y,5+pr*9,0,6.283);cx.stroke()}
+   for(let k=0;k<7;k++){const d=f.p.rev?L-(f.d-k*4):f.d-k*4;if(d<0||d>L)continue;const q=at(f.p.poly,d),r=k?1.6-k*.18:2.4;cx.fillStyle=`rgba(${150-k*10},255,${235-k*6},${(1-k/7)*.9})`;cx.beginPath();cx.arc(q[0],q[1],r,0,6.283);cx.fill()}}}
+ for(const n of tips){if(grow<.95)break;const pr=reduce?0:(Math.sin(t*2.4+n.y)*.5+.5);cx.fillStyle='rgba(120,240,222,.95)';cx.beginPath();cx.arc(n.x,n.y,3.2,0,6.283);cx.fill();cx.strokeStyle=`rgba(120,240,222,${.6-pr*.5})`;cx.lineWidth=1;cx.beginPath();cx.arc(n.x,n.y,5+pr*9,0,6.283);cx.stroke()}
  cx.globalCompositeOperation='source-over'}
 function loop(now){if(!vis||reduce){run=false;return}const k=layoutKey();if(k!==key){key=k;build()}draw(now);requestAnimationFrame(loop)}
 const treeObs=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(reduce){const k=layoutKey();if(k!==key){key=k;build()}draw(performance.now());return}if(vis&&!run){run=true;requestAnimationFrame(loop)}},{threshold:.08});
@@ -464,7 +464,7 @@ const canvas=$('#gl'),renderer=new THREE.WebGLRenderer({canvas,antialias:false,a
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,6);
 const geo=new THREE.BufferGeometry(),pos=new Float32Array(shapes[0]),col=new Float32Array(N*3),size=new Float32Array(N),seed=new Float32Array(N);
-for(let i=0;i<N;i++){const k=kind[i],g=k===2||k===3&&rnd()<.6||rnd()<.11;col.set(g?[.97,.76,.4]:[.93,.9,.85],i*3);size[i]=k===2?2.6+rnd():k===3?.6+rnd()*1.2:g?1.5+rnd()*1.5:.7+rnd()*1.2;seed[i]=rnd()}
+for(let i=0;i<N;i++){const k=kind[i],g=k===2||k===3&&rnd()<.6||rnd()<.11;col.set(g?[.37,.9,.82]:[.88,.93,.97],i*3);size[i]=k===2?2.6+rnd():k===3?.6+rnd()*1.2:g?1.5+rnd()*1.5:.7+rnd()*1.2;seed[i]=rnd()}
 geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('aColor',new THREE.BufferAttribute(col,3));geo.setAttribute('aSize',new THREE.BufferAttribute(size,1));geo.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));geo.setAttribute('aShade',new THREE.BufferAttribute(shade,1));geo.setAttribute('aFlow',new THREE.BufferAttribute(flowA,1));
 const uni={uTime:{value:0},uPx:{value:1},uAlpha:{value:1},uScan:{value:1},uLit:{value:1},uMouse:{value:new THREE.Vector3(9,9,9)},uMStr:{value:0}};
 const DISP=`uniform float uTime,uLit,uMStr;uniform vec3 uMouse;
@@ -477,7 +477,7 @@ const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:fal
  void main(){float fade;vec3 p=disp(position,aSeed,aFlow,fade);
   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
   float scan=uScan*smoothstep(.035,0.,abs(p.y-(mod(uTime*.45,4.4)-2.2)))*1.4;
-  vC=mix(aColor,vec3(1.,.78,.4),scan);gl_PointSize=(aSize+scan*2.)*uPx*(6.5/-mv.z);
+  vC=mix(aColor,vec3(.6,1.,.95),scan);gl_PointSize=(aSize+scan*2.)*uPx*(6.5/-mv.z);
   vA=clamp(1.5-(-mv.z-4.6)*.55,.18,1.)*(.85+.15*sin(uTime*2.+aSeed*60.))*mix(1.,.2+1.6*aShade,uLit)*fade+scan;}`,
  fragmentShader:`uniform float uAlpha;varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,smoothstep(.5,.05,d)*vA*uAlpha*.9);}`});
 const pts=new THREE.Points(geo,mat),grp=new THREE.Group();grp.add(pts);scene.add(grp);
@@ -488,7 +488,7 @@ const pts=new THREE.Points(geo,mat),grp=new THREE.Group();grp.add(pts);scene.add
  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));lg.setAttribute('aSeed',new THREE.Float32BufferAttribute(ls,1));
  const lm=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
   vertexShader:DISP+`attribute float aSeed;varying float vA;void main(){float fade;vec3 p=disp(position,aSeed,0.,fade);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);vA=.5+.5*sin(uTime*1.7+aSeed*40.);}`,
-  fragmentShader:`uniform float uLit,uAlpha;varying float vA;void main(){gl_FragColor=vec4(.95,.75,.42,vA*vA*.32*uLit*uAlpha);}`});
+  fragmentShader:`uniform float uLit,uAlpha;varying float vA;void main(){gl_FragColor=vec4(.37,.9,.82,vA*vA*.32*uLit*uAlpha);}`});
  grp.add(new THREE.LineSegments(lg,lm))}
 
 let W=0,H=0;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();uni.uPx.value=Math.min(devicePixelRatio,2)*Math.min(1.4,Math.max(.8,H/800))}
