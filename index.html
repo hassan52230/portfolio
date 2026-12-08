@@ -24,6 +24,7 @@ em{font-style:italic;color:var(--gold)}
 #hallo{position:fixed;left:0;top:0;z-index:3;pointer-events:none;visibility:hidden}
 #hallo span{display:block;font:italic 400 clamp(28px,3vw,40px)/1 "Instrument Serif",serif;color:#04110f;background:var(--gold);padding:12px 22px 14px;border-radius:24px 24px 4px 24px;box-shadow:0 0 48px rgba(94,230,208,.5);transform-origin:100% 100%;transform:scale(.3);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.3,1.7,.5,1)}
 #hallo.on{visibility:visible}#hallo.on span{transform:scale(1);opacity:1}
+#hallo.long span{font-size:clamp(17px,1.5vw,21px);line-height:1.3;width:max-content;max-width:min(320px,70vw);padding:12px 18px 13px;text-align:center;border-radius:18px;transform-origin:50% 0}
 @media(max-width:900px){#hallo{left:auto;right:18px;top:78px;transform:none!important}#hallo span{border-radius:24px 4px 24px 24px;transform-origin:100% 0}}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 65% 40%,transparent 40%,rgba(5,8,13,.85) 100%)}
@@ -670,13 +671,32 @@ let W=0,H=0;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,fa
 const ro=new ResizeObserver(resize);ro.observe(document.documentElement);resize();
 const mouse={x:0,y:0,sx:0,sy:0,t:-1e9};addEventListener('pointermove',e=>{mouse.x=e.clientX/W*2-1;mouse.y=e.clientY/H*2-1;mouse.t=performance.now()});
 const mv3=new THREE.Vector3(),mdir=new THREE.Vector3(),hv=new THREE.Vector3(),hal=$('#hallo');
-// first visit: the head greets the visitor with "Hallo!" (bubble + German voice where the browser allows it)
-let talkT=-1,spoke=false,first=false;try{first=!localStorage.getItem('hallo')}catch(e){}
-function speak(){if(spoke||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance('Hallo!');u.lang='de-DE';u.rate=.95;u.pitch=.8;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;u.onstart=()=>{spoke=true};speechSynthesis.speak(u)}catch(e){}}
-function greet(){if(target!==0)return;talkT=performance.now();hal.classList.add('on');speak();setTimeout(()=>hal.classList.remove('on'),3200)}
+// first visit: the head says "Hallo!" in German, then introduces the portfolio out loud, with captions in the bubble.
+// Browsers often block speech until the visitor clicks or presses a key; then the bubble asks for a click and the intro plays on it.
+const intro={en:["Welcome to Hassan Ghaffar's portfolio.","Hassan is a software engineer in Germany. He builds AI agents and the software around them.","Scroll down to see his certificates, projects and experience."],
+ de:["Willkommen im Portfolio von Hassan Ghaffar.","Hassan ist Softwareentwickler in Deutschland. Er baut KI-Agenten und die Software drumherum.","Scrollen Sie nach unten, dann sehen Sie seine Zertifikate, Projekte und Erfahrung."]};
+const tapHint={en:'Click anywhere to hear me',de:'Klicken Sie irgendwo, dann spreche ich'};
+const halSpan=hal.querySelector('span'),canSpeak='speechSynthesis' in window;
+let talkT=-1,talkOn=false,spoke=false,blocked=false,first=false,hideT=0;try{first=!localStorage.getItem('hallo')}catch(e){}
+if(canSpeak){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
+// prefer the most natural-sounding voice the device has for the language
+function voiceFor(l){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));const score=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);return vs.sort((a,b)=>score(b)-score(a))[0]||null}
+function say(text,l,onstart,onend){const u=new SpeechSynthesisUtterance(text);u.lang=l==='de'?'de-DE':'en-US';u.rate=l==='de'?.95:1;u.pitch=.85;const v=voiceFor(l);if(v)u.voice=v;
+ u.onstart=onstart;u.onend=onend;u.onerror=e=>{if(e.error==='not-allowed'||e.error==='audio-busy'){blocked=true;onBlocked()}else onend()};speechSynthesis.speak(u);return u}
+function show(text,long){clearTimeout(hideT);halSpan.textContent=text;hal.classList.toggle('long',!!long);hal.classList.add('on')}
+function hide(ms){clearTimeout(hideT);hideT=setTimeout(()=>{hal.classList.remove('on');talkOn=false},ms)}
+function onBlocked(){if(spoke)return;speechSynthesis.cancel();talkOn=false;show('Hallo!',false);setTimeout(()=>{if(!spoke)show(tapHint[lang],true)},1600);hide(9000)}
+function greet(){if(target!==0||spoke)return;talkT=performance.now();show('Hallo!',false);
+ if(!canSpeak){hide(3200);return}
+ speechSynthesis.cancel();blocked=false;const lines=intro[lang];
+ say('Hallo!','de',()=>{spoke=true;talkOn=true;talkT=performance.now()},()=>{});
+ lines.forEach((t,i)=>say(t,lang,()=>{spoke=true;talkOn=true;show(t,true)},()=>{if(i===lines.length-1)hide(1400)}));
+ // some browsers neither start nor report an error when speech is blocked
+ setTimeout(()=>{if(!spoke&&!blocked){blocked=true;onBlocked()}},1500)}
 if(first){try{localStorage.setItem('hallo','1')}catch(e){}setTimeout(greet,1400);
- const again=()=>{removeEventListener('pointerdown',again);removeEventListener('keydown',again);if(!spoke&&scrollY<innerHeight*.6){greet()}};
- setTimeout(()=>{addEventListener('pointerdown',again);addEventListener('keydown',again)},1600)}
+ const again=e=>{if(e.target.closest?.('.lsw'))return;if(spoke){removeEventListener('pointerdown',again);removeEventListener('keydown',again);return}if(blocked&&scrollY<innerHeight*.6)greet()};
+ addEventListener('pointerdown',again);addEventListener('keydown',again)}
+onLang.push(()=>{if(talkOn){speechSynthesis.cancel();hide(0)}})
 
 let cur=0,from=new Float32Array(pos),t0=-1,spin=0,last=performance.now();
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -696,8 +716,9 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uni.uTime.va
  mv3.set(mouse.x,-mouse.y,.5).unproject(cam);mdir.copy(mv3).sub(cam.position).normalize();mv3.copy(cam.position).addScaledVector(mdir,-cam.position.z/mdir.z);
  grp.updateMatrixWorld();grp.worldToLocal(mv3);mv3.z=.6;uni.uMouse.value.copy(mv3);
  uni.uMStr.value+=((!reduce&&now-mouse.t<2500?1:0)-uni.uMStr.value)*.06;
- const talking=talkT>0&&now-talkT<1400;grp.scale.y*=talking&&!reduce?1+Math.abs(Math.sin((now-talkT)/70))*.025:1;
- if(wide&&hal.classList.contains('on')){hv.set(-.35,-.1,.85);grp.localToWorld(hv);hv.project(cam);const x=(hv.x*.5+.5)*W,y=(-hv.y*.5+.5)*H;hal.style.transform=`translate(${x}px,${y}px) translate(-100%,-100%)`}
+ const talking=talkOn||talkT>0&&now-talkT<1400;grp.scale.y*=talking&&!reduce?1+Math.abs(Math.sin((now-talkT)/70))*.025:1;
+ if(talkOn&&target!==0)hal.classList.remove('on');
+ if(wide&&hal.classList.contains('on')){const lg=hal.classList.contains('long');lg?hv.set(0,-1.25,.6):hv.set(-.35,-.1,.85);grp.localToWorld(hv);hv.project(cam);const x=(hv.x*.5+.5)*W,y=(-hv.y*.5+.5)*H;hal.style.transform=lg?`translate(${x}px,${y}px) translate(-50%,0)`:`translate(${x}px,${y}px) translate(-100%,-100%)`}
  renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
