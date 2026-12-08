@@ -657,14 +657,14 @@ let W=0,H=0;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,fa
 const ro=new ResizeObserver(resize);ro.observe(document.documentElement);resize();
 const mouse={x:0,y:0,sx:0,sy:0,t:-1e9};addEventListener('pointermove',e=>{mouse.x=e.clientX/W*2-1;mouse.y=e.clientY/H*2-1;mouse.t=performance.now()});
 const mv3=new THREE.Vector3(),mdir=new THREE.Vector3(),hv=new THREE.Vector3(),hal=$('#hallo');
-// first visit: the head says "Hallo!" in German, waits 2 seconds, welcomes the visitor and makes a Deutsche Bahn joke.
+// every visit: the head says "Hallo!" in German, waits 2 seconds, welcomes the visitor and makes a Deutsche Bahn joke.
 // The lines after "Hallo!" follow the site language; switching EN/DE while it talks restarts them in the new language.
 // Browsers often block speech until the visitor clicks or presses a key; then the bubble asks for a click and it plays on that click.
 const intro={en:["Welcome to Hassan's portfolio.","Might I ask: is the Deutsche Bahn going to be late again?"],
  de:["Willkommen in Hassans Portfolio.","Darf ich fragen: Hat die Deutsche Bahn heute wieder Verspätung?"]};
 const tapHint={en:'Click anywhere to hear me',de:'Klicken Sie irgendwo, dann spreche ich'};
 const halSpan=hal.querySelector('span'),canSpeak='speechSynthesis' in window;
-let talkT=-1,talkOn=false,spoke=false,blocked=false,first=false,hideT=0,run=0,stage='';try{first=!localStorage.getItem('hallo')}catch(e){}
+let talkT=-1,talkOn=false,spoke=false,blocked=false,hideT=0,run=0,stage='';
 if(canSpeak){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
 // prefer the most natural-sounding voice the device has for the language
 function voiceFor(l){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));const score=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);return vs.sort((a,b)=>score(b)-score(a))[0]||null}
@@ -677,15 +677,16 @@ function onBlocked(){if(spoke)return;speechSynthesis.cancel();talkOn=false;stage
 // the lines after "Hallo!", in the current language
 function rest(){const id=++run,lines=intro[lang];stage='rest';talkOn=true;
  lines.forEach((t,i)=>{say(t,lang,id,()=>{talkOn=true;talkT=performance.now();show(t,true)},()=>{if(i===lines.length-1){stage='done';hide(1600)}});})}
-function greet(){if(target!==0||spoke)return;talkT=performance.now();show('Hallo!',false);
+function greet(fromUser){if(spoke||!fromUser&&target!==0)return;talkT=performance.now();show('Hallo!',false);
  if(!canSpeak){hide(3200);return}
  speechSynthesis.cancel();blocked=false;const id=++run;stage='hallo';
  say('Hallo!','de',id,()=>{spoke=true;talkOn=true;talkT=performance.now()},()=>{talkOn=false;stage='pause';setTimeout(()=>{if(id===run)rest()},2000)});
  // some browsers neither start nor report an error when speech is blocked
  setTimeout(()=>{if(id===run&&!spoke&&!blocked){blocked=true;onBlocked()}},1500)}
-if(first){try{localStorage.setItem('hallo','1')}catch(e){}setTimeout(greet,1400);
- const again=e=>{if(e.target.closest?.('.lsw'))return;if(spoke){removeEventListener('pointerdown',again);removeEventListener('keydown',again);return}if(blocked&&scrollY<innerHeight*.6)greet()};
- addEventListener('pointerdown',again);addEventListener('keydown',again)}
+setTimeout(greet,1400);
+// if the browser blocked the voice (or the visitor had already scrolled away), it speaks on their first click or key press
+const again=e=>{if(e.target.closest?.('.lsw'))return;if(spoke){removeEventListener('click',again);removeEventListener('keydown',again);return}if(blocked||!stage)greet(true)};
+addEventListener('click',again);addEventListener('keydown',again);
 onLang.push(()=>{if(!canSpeak)return;
  if(stage==='rest'){speechSynthesis.cancel();rest()}            // restart the welcome in the new language
  else if(stage==='wait'&&hal.classList.contains('long'))show(tapHint[lang],true)})
