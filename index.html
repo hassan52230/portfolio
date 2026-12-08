@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hassan Ghaffar — AI Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +60,7 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .hero h1{font-size:clamp(54px,7.6vw,118px);line-height:.94;margin:0;max-width:8em;text-wrap:balance}
 .hero .lead{margin-top:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.avail{display:flex;align-items:center;margin:22px 0 0;font-size:14px;color:var(--mute)}
 .hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;padding-top:56px}
 .stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,52px)}
 .stats div{font-size:13px;color:var(--mute)}
@@ -109,7 +111,10 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .card .who{font-size:13px;color:var(--mute)}
 .card h3{font:400 28px/1.08 "Instrument Serif",serif;margin:0}
 .card p{margin:0;color:#afbcc8;font-size:15px}
-.card .fact{margin-top:auto;font-size:13px;color:var(--gold)}
+.card .fact{margin-top:auto;font-size:13px;color:var(--gold);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
+.gh{font-size:13px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(94,230,208,.35);white-space:nowrap;position:relative;z-index:1}.gh:hover{border-color:var(--gold)}
+.row .gh{margin-left:12px}
+.ghall{margin-top:28px}
 /* experience */
 .tl{margin-top:44px;display:grid;gap:22px;position:relative;padding-left:clamp(64px,15vw,210px)}
 .treecv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -237,7 +242,8 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
   <a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#work" data-t="n.work">Projects</a><a href="#ai" data-t="n.ai">AI projects</a><a href="#experience" data-t="n.exp">Experience</a><a href="#skills" data-t="n.skills">Skills</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a>
  </nav>
  <div class="status">
-  <div><span class="dot"></span><span data-t="s.open">Open to new roles</span></div>
+  <div><span class="dot"></span><span data-t="s.open">Open to Werkstudent and full-time roles</span></div>
+  <div data-t="s.elig">Eligible to work in Germany</div>
   <div data-t="s.based">Based in Germany</div>
   <a class="btn" href="https://hassan-ghaffar-portfolio.lovable.app/__l5e/assets-v1/1f23b533-10e8-4b79-9281-682cc5609562/Hassan_Ghaffar_CV.pdf" data-t="s.cv">Resume ↗</a>
  </div>
@@ -252,6 +258,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
   <span class="label rv" data-t="h.label">Software and forward deployed engineer in Germany</span>
   <h1 class="serif rv" data-t="h.h1">I build <em>AI agents</em> and the software around them.</h1>
   <div class="ctas rv"><a class="btn gold" href="#work" data-t="h.cta1">See my work</a><a class="btn" href="#contact" data-t="h.cta2">Get in touch</a></div>
+  <p class="avail rv"><span class="dot"></span><span data-t="h.avail">Open to Werkstudent and full-time roles · Eligible to work in Germany</span></p>
  </div>
  <div class="hero-foot rv">
   <div class="stats">
@@ -264,7 +271,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
 <section id="about" data-shape="0">
  <span class="label rv" data-t="a.label">About</span>
  <div class="about">
-  <figure class="portrait rv"><img src="img/portrait.jpg" alt="Portrait of Hassan Ghaffar"><figcaption>Hassan Ghaffar<small data-t="a.cap">Based in Germany · open to new roles</small></figcaption></figure>
+  <figure class="portrait rv"><img src="img/portrait.jpg" alt="Portrait of Hassan Ghaffar"><figcaption>Hassan Ghaffar<small data-t="a.cap">Based in Germany · eligible to work</small></figcaption></figure>
   <div class="aboutcopy">
   <p class="big serif rv" data-t="a.big">I wrote production code by hand for years before AI coding tools existed. Now I use that experience to build <em>agents</em> that hold up in production.</p>
   <div class="panel rv">
@@ -303,13 +310,14 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
  <h2 class="serif rv" data-t="ai.h">Things I've built <em>with LLMs</em></h2>
  <p class="lead rv" data-t="ai.lead">Client work and personal projects.</p>
  <div class="grid" id="aigrid"></div>
+ <a class="btn ghall rv" href="https://github.com/hassan52230?tab=repositories" target="_blank" rel="noopener" data-t="g.all">All my code on GitHub ↗</a>
 </section>
 
 <section id="experience" data-shape="3">
  <span class="label rv" data-t="e.label">Experience, 2019 to today</span>
  <h2 class="serif rv" data-t="e.h">Work and <em>study</em></h2>
  <div class="tl">
-  <div class="tnode now rv"><b data-t="e.now">Now</b><span data-t="e.nows">Open to new roles in Germany</span></div>
+  <div class="tnode now rv"><b data-t="e.now">Now</b><span data-t="e.nows">Open to Werkstudent and full-time roles</span></div>
   <article class="tnode uni rv"><div><b>TU Ilmenau</b><span class="where" data-t="e.ilm">Ilmenau, Germany</span></div><div class="role"><strong>M.Sc. Computer &amp; Systems Engineering</strong><span data-t="e.ms">Master's degree</span></div></article>
   <article class="job rv"><div class="when" data-t="e.sw"><b>Systems Limited</b>Lahore · Mar 2024 – Oct 2026</div>
    <div><div class="role"><strong>Senior Consultant, Process Automation</strong><span data-t="e.sd">Mar 2024 – Oct 2026</span></div>
@@ -389,12 +397,13 @@ const skills=[["AI & LLM","LLM agents,RAG,LangChain,LangGraph,OpenAI API,Azure O
 const DE={
 'r.sub':'Softwareentwickler, KI und Automatisierung',
 'n.about':'Über mich','n.certs':'Zertifikate','n.work':'Projekte','n.ai':'KI-Projekte','n.ai2':'KI','n.exp':'Werdegang','n.skills':'Kenntnisse','n.lang':'Sprachen','n.contact':'Kontakt',
-'s.open':'Offen für neue Stellen','s.based':'Wohnhaft in Deutschland','s.cv':'Lebenslauf ↗',
+'s.open':'Offen für Werkstudenten- und Vollzeitstellen','s.elig':'Arbeitsberechtigt in Deutschland','s.based':'Wohnhaft in Deutschland','s.cv':'Lebenslauf ↗',
 'h.label':'Software- und Forward Deployed Engineer in Deutschland',
 'h.h1':'Ich baue <em>KI-Agenten</em> und die Software drumherum.',
+'h.avail':'Offen für Werkstudenten- und Vollzeitstellen · Arbeitsberechtigt in Deutschland',
 'h.cta1':'Meine Projekte','h.cta2':'Kontakt aufnehmen',
 'h.s1':'<b>7 Jahre</b>Software im Produktivbetrieb','h.s3':'<b>3</b>Microsoft-Zertifizierungen',
-'a.label':'Über mich','a.cap':'Wohnhaft in Deutschland · offen für neue Stellen',
+'a.label':'Über mich','a.cap':'Wohnhaft in Deutschland · arbeitsberechtigt',
 'a.big':'Ich habe jahrelang Produktionscode von Hand geschrieben, bevor es KI-Coding-Tools gab. Mit dieser Erfahrung baue ich heute <em>Agenten</em>, die im Produktivbetrieb bestehen.',
 'a.p1':'Bei Systems Limited, dem größten IT-Dienstleister Pakistans, habe ich Prozesse für <mark class="client">British American Tobacco</mark>, <mark class="client">IMPEL</mark>, <mark class="client">Etisalat</mark> und <mark class="client">PwC</mark> automatisiert. Meist mit LLM-Agenten, Retrieval-Augmented Generation (RAG) und Microsoft Power Platform.',
 'a.p2':'Davor war ich gut drei Jahre bei TenX, zuerst als Software Engineer, dann als Senior Software Engineer. Ich habe mit Angular, React, Node.js und Python gearbeitet, mit Docker und Kubernetes auf Azure und AWS deployt und Projekte für Adamjee Insurance und die Faysal Bank umgesetzt.',
@@ -404,7 +413,7 @@ const DE={
 'c.sep':'Associate · Sep. 2026','c.nov':'Associate · Nov. 2025','c.prog':'In Arbeit',
 'w.label':'Projekte','w.h':'Ausgewählte <em>Projekte</em>',
 'ai.label':'KI-Projekte','ai.h':'Was ich <em>mit LLMs</em> gebaut habe','ai.lead':'Kundenprojekte und eigene Projekte.',
-'e.label':'Werdegang, 2019 bis heute','e.h':'Beruf und <em>Studium</em>','e.now':'Heute','e.nows':'Offen für neue Stellen in Deutschland',
+'e.label':'Werdegang, 2019 bis heute','e.h':'Beruf und <em>Studium</em>','e.now':'Heute','e.nows':'Offen für Werkstudenten- und Vollzeitstellen',
 'e.ilm':'Ilmenau, Deutschland','e.ilm2':'TU Ilmenau, Deutschland','e.ms':'Masterstudium',
 'e.sw':'<b>Systems Limited</b>Lahore · März 2024 – Okt. 2026','e.sd':'März 2024 – Okt. 2026',
 'e.sp':'Prozessautomatisierung für Unternehmenskunden mit LLM-Agenten, RAG und Power Platform.',
@@ -416,6 +425,7 @@ const DE={
 'l.label':'Sprachen','l.h':'Sprachen, die ich <em>spreche</em>','l.en':'Englisch','l.de':'Deutsch',
 'l.enp':'Fortgeschritten. Ich arbeite seit sieben Jahren auf Englisch mit Kunden und Teams.','l.dep':'Grundkenntnisse, ich lerne weiter.',
 'ct.label':'Kontakt','ct.h':'Sie stellen ein oder haben ein Projekt? <em>Schreiben Sie mir.</em>','ct.mail':'E-Mail schreiben',
+'g.code':'Code auf GitHub','g.all':'Mein ganzer Code auf GitHub ↗',
 'lb.x':'Schließen ✕','c360':'Bildschirm'};
 const workDE=[["Faysal Bank","Customer-360-Lead-Management","Ich habe ein siebenköpfiges Team geleitet, das diese Lead-Management-Plattform gebaut hat. Sie wurde in allen 900 Filialen eingeführt.","900 Filialen"],
 ["Adamjee Insurance","KYC-Identitätsprüfung","Automatisiert Identitätsprüfungen und Datenabfragen, damit der Versicherer die regulatorischen Vorgaben erfüllt. Auf IIS in UAT und Produktion ausgerollt.","Regulatorik"],
@@ -440,12 +450,14 @@ const ico={"LLM agents":"agents","RAG":"rag","LangChain":"langchain","LangGraph"
 "Node.js":"nodedotjs","Python":"python","FastAPI":"fastapi","PostgreSQL":"postgresql","MongoDB":"mongodb","Snowflake":"snowflake","Kafka":"apachekafka","Azure Fabric":"fabric",
 "Azure":"microsoftazure","Azure Functions":"azurefunctions","AWS":"amazonaws","Docker":"docker","Kubernetes":"kubernetes","Terraform":"terraform","GitHub Actions":"githubactions"};
 const $=s=>document.querySelector(s);
+const repos={w5:'reel-rally',w6:'lab-swipe',w7:'university-project-sudoku-assembly',a1:'pdf-rag-chatbot',a3:'invoice-processing-agent',a4:'call-pickle',a5:'AI-Agent-WebScrapper'};
+const gh=k=>repos[k]?`<a class="gh" href="https://github.com/hassan52230/${repos[k]}" target="_blank" rel="noopener"><span data-t="g.code">Code on GitHub</span> ↗</a>`:'';
 const c360=[["img/c360-customer.jpg","Customer 360: one view of a customer's details, balances, products and complaints (customer data blurred)"],["img/c360-products.jpg","Current products and services, shown as cards"],["img/c360-performance.jpg","Performance management dashboard for relationship officers"],["img/c360-distribution.jpg","Distribution head dashboard with deposit mix and trends"],["img/c360-flows.jpg","Daily inflow and outflow dashboard"]];
 const c360html=`<div class="c360" tabindex="-1"><div class="stage"><div class="ring">${c360.map((c,i)=>`<button class="slide" type="button" data-i="${i}" aria-label="${c[1]}"><img src="${c[0]}" alt="${c[1]}" loading="lazy"></button>`).join('')}</div></div>
 <div class="cctl"><button type="button" class="cbtn" data-d="-1" aria-label="Previous screen">←</button><p class="ccap" aria-live="polite"></p><span class="cnum"></span><button type="button" class="cbtn" data-d="1" aria-label="Next screen">→</button></div></div>`;
 workDE.forEach((w,i)=>w.forEach((x,j)=>DE[`w${i}.${j}`]=x));aiDE.forEach((w,i)=>w.forEach((x,j)=>DE[`a${i}.${j}`]=x));skillsDE.forEach((x,i)=>DE['sk'+i]=x);
-$('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div><p data-t="w${i}.2">${w[2]}</p><span class="chip" data-t="w${i}.3">${w[3]}</span></div>${i?'':c360html}</article>`).join('');
-$('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact" data-t="a${i}.3">${w[3]}</div></article>`).join('');
+$('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div><p data-t="w${i}.2">${w[2]}</p><span class="chip" data-t="w${i}.3">${w[3]}</span>${gh('w'+i)}</div>${i?'':c360html}</article>`).join('');
+$('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact"><span data-t="a${i}.3">${w[3]}</span>${gh('a'+i)}</div></article>`).join('');
 $('#skillgrid').innerHTML=skills.map((s,i)=>`<div class="panel rv"><h3 data-t="sk${i}">${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${ico[x]?`<img src="img/icons/${ico[x]}.svg" alt="" width="16" height="16" loading="lazy">`:''}${x}</span>`).join('')}</div></div>`).join('');
 
 const lb=$('#lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
@@ -657,39 +669,21 @@ let W=0,H=0;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,fa
 const ro=new ResizeObserver(resize);ro.observe(document.documentElement);resize();
 const mouse={x:0,y:0,sx:0,sy:0,t:-1e9};addEventListener('pointermove',e=>{mouse.x=e.clientX/W*2-1;mouse.y=e.clientY/H*2-1;mouse.t=performance.now()});
 const mv3=new THREE.Vector3(),mdir=new THREE.Vector3(),hv=new THREE.Vector3(),hal=$('#hallo');
-// every visit: the head says "Hallo!" in German, waits 2 seconds, welcomes the visitor and makes a Deutsche Bahn joke.
-// The lines after "Hallo!" follow the site language; switching EN/DE while it talks restarts them in the new language.
-// Browsers often block speech until the visitor clicks or presses a key; then the bubble asks for a click and it plays on that click.
+// every visit: a speech bubble by the head says "Hallo!", then after 2 seconds welcomes the visitor and makes a Deutsche Bahn joke.
+// Text only, no sound. The lines after "Hallo!" follow the site language; switching EN/DE restarts them in the new language.
 const intro={en:["Welcome to Hassan's portfolio.","Might I ask: is the Deutsche Bahn going to be late again?"],
  de:["Willkommen in Hassans Portfolio.","Darf ich fragen: Hat die Deutsche Bahn heute wieder Verspätung?"]};
-const tapHint={en:'Click anywhere to hear me',de:'Klicken Sie irgendwo, dann spreche ich'};
-const halSpan=hal.querySelector('span'),canSpeak='speechSynthesis' in window;
-let talkT=-1,talkOn=false,spoke=false,blocked=false,hideT=0,run=0,stage='';
-if(canSpeak){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
-// prefer the most natural-sounding voice the device has for the language
-function voiceFor(l){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));const score=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);return vs.sort((a,b)=>score(b)-score(a))[0]||null}
-function say(text,l,id,onstart,onend){const u=new SpeechSynthesisUtterance(text);u.lang=l==='de'?'de-DE':'en-US';u.rate=l==='de'?.95:1;u.pitch=.85;const v=voiceFor(l);if(v)u.voice=v;
- u.onstart=()=>{if(id===run)onstart()};u.onend=()=>{if(id===run)onend()};
- u.onerror=e=>{if(id!==run)return;if(e.error==='not-allowed'||e.error==='audio-busy'){blocked=true;onBlocked()}else onend()};speechSynthesis.speak(u)}
-function show(text,long){clearTimeout(hideT);halSpan.textContent=text;hal.classList.toggle('long',!!long);hal.classList.add('on')}
-function hide(ms){clearTimeout(hideT);hideT=setTimeout(()=>{hal.classList.remove('on');talkOn=false},ms)}
-function onBlocked(){if(spoke)return;speechSynthesis.cancel();talkOn=false;stage='wait';show('Hallo!',false);setTimeout(()=>{if(!spoke)show(tapHint[lang],true)},1600);hide(9000)}
-// the lines after "Hallo!", in the current language
-function rest(){const id=++run,lines=intro[lang];stage='rest';talkOn=true;
- lines.forEach((t,i)=>{say(t,lang,id,()=>{talkOn=true;talkT=performance.now();show(t,true)},()=>{if(i===lines.length-1){stage='done';hide(1600)}});})}
-function greet(fromUser){if(spoke||!fromUser&&target!==0)return;talkT=performance.now();show('Hallo!',false);
- if(!canSpeak){hide(3200);return}
- speechSynthesis.cancel();blocked=false;const id=++run;stage='hallo';
- say('Hallo!','de',id,()=>{spoke=true;talkOn=true;talkT=performance.now()},()=>{talkOn=false;stage='pause';setTimeout(()=>{if(id===run)rest()},2000)});
- // some browsers neither start nor report an error when speech is blocked
- setTimeout(()=>{if(id===run&&!spoke&&!blocked){blocked=true;onBlocked()}},1500)}
+const halSpan=hal.querySelector('span');
+let talkT=-1,stage='',introT=[];
+const later=(f,ms)=>introT.push(setTimeout(f,ms)),stopIntro=()=>{introT.forEach(clearTimeout);introT=[]};
+function show(text,long){halSpan.textContent=text;hal.classList.toggle('long',!!long);hal.classList.add('on');talkT=performance.now()}
+// the lines after "Hallo!", in the current language, each on screen long enough to read
+function rest(){stopIntro();stage='rest';let t=0;
+ intro[lang].forEach(l=>{later(()=>show(l,true),t);t+=Math.max(2800,l.length*70)});
+ later(()=>{hal.classList.remove('on');stage='done'},t)}
+function greet(){if(target!==0){stage='done';return}stage='hallo';show('Hallo!',false);later(rest,3000)}
 setTimeout(greet,1400);
-// if the browser blocked the voice (or the visitor had already scrolled away), it speaks on their first click or key press
-const again=e=>{if(e.target.closest?.('.lsw'))return;if(spoke){removeEventListener('click',again);removeEventListener('keydown',again);return}if(blocked||!stage)greet(true)};
-addEventListener('click',again);addEventListener('keydown',again);
-onLang.push(()=>{if(!canSpeak)return;
- if(stage==='rest'){speechSynthesis.cancel();rest()}            // restart the welcome in the new language
- else if(stage==='wait'&&hal.classList.contains('long'))show(tapHint[lang],true)})
+onLang.push(()=>{if(stage==='rest')rest()})
 
 let cur=0,from=new Float32Array(pos),t0=-1,spin=0,last=performance.now();
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -709,8 +703,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uni.uTime.va
  mv3.set(mouse.x,-mouse.y,.5).unproject(cam);mdir.copy(mv3).sub(cam.position).normalize();mv3.copy(cam.position).addScaledVector(mdir,-cam.position.z/mdir.z);
  grp.updateMatrixWorld();grp.worldToLocal(mv3);mv3.z=.6;uni.uMouse.value.copy(mv3);
  uni.uMStr.value+=((!reduce&&now-mouse.t<2500?1:0)-uni.uMStr.value)*.06;
- const talking=talkOn||talkT>0&&now-talkT<1400;grp.scale.y*=talking&&!reduce?1+Math.abs(Math.sin((now-talkT)/70))*.025:1;
- if(talkOn&&target!==0)hal.classList.remove('on');
+ const talking=talkT>0&&now-talkT<1400;grp.scale.y*=talking&&!reduce?1+Math.abs(Math.sin((now-talkT)/70))*.025:1;
+ if(target!==0&&stage!=='done'&&stage!==''){stopIntro();stage='done';hal.classList.remove('on')}
  if(wide&&hal.classList.contains('on')){const lg=hal.classList.contains('long');lg?hv.set(0,-1.25,.6):hv.set(-.35,-.1,.85);grp.localToWorld(hv);hv.project(cam);const x=(hv.x*.5+.5)*W,y=(-hv.y*.5+.5)*H;hal.style.transform=lg?`translate(${x}px,${y}px) translate(-50%,0)`:`translate(${x}px,${y}px) translate(-100%,-100%)`}
  renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
