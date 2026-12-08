@@ -191,8 +191,6 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
 .cmeta{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}.cmeta b{font:400 18px/1.15 "Instrument Serif",serif}
 .cmeta small{margin-top:5px!important;font-size:12px!important}
 .open{margin-top:auto;padding-top:10px;font-size:12px;color:var(--mute);text-decoration:none;align-self:flex-start}.open:hover{color:var(--gold)}
-.cert.course .ph{display:flex;flex-direction:column;gap:8px;font:500 12px Inter,sans-serif;letter-spacing:.04em;color:var(--mute);background:radial-gradient(circle at 30% 20%,rgba(94,230,208,.16),transparent 60%),#0d1620;place-content:center}
-.cert.course .ph i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:16px;box-shadow:0 0 16px rgba(94,230,208,.3)}
 .lcert{margin-top:16px;font-size:13px}
 .langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
 .lang .lhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.lang h3{font:400 40px/1 "Instrument Serif",serif}
@@ -280,28 +278,16 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
 
 <section id="certs" data-shape="1">
  <span class="label rv" data-t="c.label">Certifications</span>
- <h2 class="serif rv" data-t="c.h">Certificates and <em>courses</em></h2>
- <p class="lead rv" data-t="c.lead">Microsoft certifications on top. LinkedIn Learning courses and my IELTS result below. Click a certificate to see it full size.</p>
+ <h2 class="serif rv" data-t="c.h">My <em>certificates</em></h2>
+ <p class="lead rv" data-t="c.lead">My Microsoft certifications and my IELTS result. Click a certificate to see it full size.</p>
  <div class="cshow rv" id="ms">
-  <div class="chead"><h3>Microsoft</h3><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
+  <div class="chead"><h3>Microsoft · IELTS</h3><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
   <div class="ctrack"><div class="cstrip">
    <div class="cert"><button class="thumb" type="button" data-src="img/cert-agents.jpg" data-cap="Microsoft Certified: Azure AI Apps and Agents Developer Associate" data-cap-de="Microsoft Certified: Azure AI Apps and Agents Developer Associate" aria-label="Microsoft Certified: Azure AI Apps and Agents Developer Associate"><img src="img/cert-agents.jpg" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate" loading="lazy"></button><div class="cmeta"><b>Azure AI Apps and Agents Developer</b><small>Microsoft · Associate</small><a class="open" href="img/cert-agents.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
    <div class="cert"><button class="thumb" type="button" data-src="img/cert-cloud.jpg" data-cap="Microsoft Certified: Azure AI Cloud Developer Associate" data-cap-de="Microsoft Certified: Azure AI Cloud Developer Associate" aria-label="Microsoft Certified: Azure AI Cloud Developer Associate"><img src="img/cert-cloud.jpg" alt="Microsoft Certified: Azure AI Cloud Developer Associate" loading="lazy"></button><div class="cmeta"><b>Azure AI Cloud Developer</b><small>Microsoft · Associate</small><a class="open" href="img/cert-cloud.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
    <div class="cert"><button class="thumb" type="button" data-src="img/cert-power.jpg" data-cap="Microsoft Certified: Power Platform Developer Associate" data-cap-de="Microsoft Certified: Power Platform Developer Associate" aria-label="Microsoft Certified: Power Platform Developer Associate"><img src="img/cert-power.jpg" alt="Microsoft Certified: Power Platform Developer Associate" loading="lazy"></button><div class="cmeta"><b>Power Platform Developer</b><small>Microsoft · Associate</small><a class="open" href="img/cert-power.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
-   <div class="cert soon"><div class="ph" data-t="c.prog">In progress</div><div class="cmeta"><b>Claude Certified Architect</b><small>Anthropic</small></div></div>
-  </div></div>
- </div>
- <div class="cshow rv" id="ll">
-  <div class="chead"><h3>LinkedIn Learning · IELTS</h3><button type="button" class="cbtn" data-d="-1" aria-label="Previous">←</button><button type="button" class="cbtn" data-d="1" aria-label="Next">→</button></div>
-  <div class="ctrack"><div class="cstrip">
    <div class="cert"><button class="thumb" type="button" data-src="img/cert-ielts.jpg" data-cap="IELTS Academic · overall band 7.0, CEFR C1 · British Council (personal details hidden)" data-cap-de="IELTS Academic · Gesamtergebnis 7.0, GER C1 · British Council (persönliche Daten verdeckt)" aria-label="IELTS Academic test report, band 7.0, C1"><img src="img/cert-ielts.jpg" alt="IELTS Academic test report, band 7.0, C1" loading="lazy" style="object-position:center top"></button><div class="cmeta"><b>IELTS Academic (C1)</b><small>British Council · Band 7.0</small><a class="open" href="img/cert-ielts.jpg" target="_blank" rel="noopener" data-t="c.open">Open image ↗</a></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Using Python for Automation</b><small>LinkedIn Learning</small></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Level Up: Advanced SQL</b><small>LinkedIn Learning</small></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Node.js Essential Training</b><small>LinkedIn Learning</small></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Local AI: Build a RAG Model from Scratch with Open-Source Tools</b><small>LinkedIn Learning</small></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Micro Front-End Architecture with React</b><small>LinkedIn Learning</small></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Hands-On AI: Build a Generative Language Model from Scratch</b><small>LinkedIn Learning</small></div></div>
-   <div class="cert course"><div class="ph"><i>✓</i>LinkedIn Learning</div><div class="cmeta"><b>Angular: Building Large Applications</b><small>LinkedIn Learning</small></div></div>
+   <div class="cert soon"><div class="ph" data-t="c.prog">In progress</div><div class="cmeta"><b>Claude Certified Architect</b><small>Anthropic</small></div></div>
   </div></div>
  </div>
 </section>
@@ -335,8 +321,8 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
    <p data-t="e.tp">Full-stack development for banking and insurance clients, from design to cloud deployment.</p></div>
    <button class="doc" type="button" data-src="img/letter-tenx.jpg" data-cap="TenX experience letter" data-cap-de="Arbeitszeugnis von TenX"><img src="img/letter-tenx.jpg" alt="TenX experience letter"><span data-t="e.letter">Experience letter</span></button></article>
   <article class="job rv"><div class="when" data-t="e.pw"><b>Paklap</b>Lahore · Apr 2019 – Nov 2020</div>
-   <div><div class="role"><strong>Frontend Developer</strong><span data-t="e.pd">Apr 2019 – Nov 2020</span></div>
-   <p data-t="e.pp">POS system and Magento online shop. I fixed POS defects, wrote unit tests and added new modules, which cut customer complaints by 40%, and connected the POS to the shop and third-party services through APIs.</p></div></article>
+   <div><div class="role"><strong>Associate Software Engineer</strong></div>
+   <div class="role"><strong>Software Engineering Intern</strong></div></div></article>
   <div class="tnode root rv"><b data-t="e.root">Roots</b><span data-t="e.roots">B.Sc. Computer Science, NCBA&amp;E Lahore</span></div>
  </div>
 </section>
@@ -413,9 +399,9 @@ const DE={
 'a.p1':'Bei Systems Limited, dem größten IT-Dienstleister Pakistans, habe ich Prozesse für <mark class="client">British American Tobacco</mark>, <mark class="client">IMPEL</mark>, <mark class="client">Etisalat</mark> und <mark class="client">PwC</mark> automatisiert. Meist mit LLM-Agenten, Retrieval-Augmented Generation (RAG) und Microsoft Power Platform.',
 'a.p2':'Davor war ich gut drei Jahre bei TenX, zuerst als Software Engineer, dann als Senior Software Engineer. Ich habe mit Angular, React, Node.js und Python gearbeitet, mit Docker und Kubernetes auf Azure und AWS deployt und Projekte für Adamjee Insurance und die Faysal Bank umgesetzt.',
 'a.p3':'Ich arbeite gern direkt mit Kunden und betreue das, was ich ausliefere, auch im laufenden Betrieb.',
-'c.label':'Zertifizierungen','c.h':'Zertifikate und <em>Kurse</em>',
-'c.lead':'Oben die Microsoft-Zertifizierungen, darunter LinkedIn-Learning-Kurse und mein IELTS-Ergebnis. Ein Klick zeigt das Zertifikat in voller Größe.','c.open':'Bild öffnen ↗','l.ielts':'IELTS Academic 7.0 · Zertifikat ansehen',
-'c.sep':'Associate · Sep. 2026','c.nov':'Associate · Nov. 2025','c.prog':'In Arbeit','c.soon':'Folgt in Kürze','c.soons':'LinkedIn-Learning-Zertifikate<small>werden gerade ergänzt</small>',
+'c.label':'Zertifizierungen','c.h':'Meine <em>Zertifikate</em>',
+'c.lead':'Meine Microsoft-Zertifizierungen und mein IELTS-Ergebnis. Ein Klick zeigt das Zertifikat in voller Größe.','c.open':'Bild öffnen ↗','l.ielts':'IELTS Academic 7.0 · Zertifikat ansehen',
+'c.sep':'Associate · Sep. 2026','c.nov':'Associate · Nov. 2025','c.prog':'In Arbeit',
 'w.label':'Projekte','w.h':'Ausgewählte <em>Projekte</em>',
 'ai.label':'KI-Projekte','ai.h':'Was ich <em>mit LLMs</em> gebaut habe','ai.lead':'Kundenprojekte und eigene Projekte.',
 'e.label':'Werdegang, 2019 bis heute','e.h':'Beruf und <em>Studium</em>','e.now':'Heute','e.nows':'Offen für neue Stellen in Deutschland',
@@ -425,9 +411,7 @@ const DE={
 'e.letter':'Arbeitszeugnis',
 'e.tw':'<b>TenX</b>Lahore · Dez. 2020 – März 2024','e.td1':'Aug. 2023 – März 2024','e.td2':'Dez. 2020 – Juli 2023',
 'e.tp':'Full-Stack-Entwicklung für Banken und Versicherungen, vom Entwurf bis zum Cloud-Deployment.',
-'e.pw':'<b>Paklap</b>Lahore · Apr. 2019 – Nov. 2020','e.pd':'Apr. 2019 – Nov. 2020',
-'e.pp':'Kassensystem (POS) und Magento-Onlineshop. Ich habe Fehler im Kassensystem behoben, Unit-Tests geschrieben und neue Module ergänzt, wodurch die Kundenbeschwerden um 40 % sanken, und das Kassensystem über APIs mit dem Shop und Drittanbietern verbunden.',
-'e.root':'Wurzeln','e.roots':'B.Sc. Informatik, NCBA&amp;E Lahore',
+'e.pw':'<b>Paklap</b>Lahore · Apr. 2019 – Nov. 2020','e.root':'Wurzeln','e.roots':'B.Sc. Informatik, NCBA&amp;E Lahore',
 'k.label':'Kenntnisse','k.h':'Meine <em>Werkzeuge</em>','k.edu':'Ausbildung','k.ma':'Master','k.ba':'Bachelor','k.bsc':'B.Sc. Informatik<small>NCBA&amp;E, Lahore</small>',
 'l.label':'Sprachen','l.h':'Sprachen, die ich <em>spreche</em>','l.en':'Englisch','l.de':'Deutsch',
 'l.enp':'Fortgeschritten. Ich arbeite seit sieben Jahren auf Englisch mit Kunden und Teams.','l.dep':'Grundkenntnisse, ich lerne weiter.',
