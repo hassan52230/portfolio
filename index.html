@@ -241,7 +241,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
  <a class="mark" href="#top"><img src="img/portrait.jpg" alt=""><span>Hassan Ghaffar<small data-t="r.sub">Software engineer, AI and automation</small></span></a>
  <div class="lsw" role="group" aria-label="Language / Sprache"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
  <nav id="nav">
-  <a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#work" data-t="n.work">Projects</a><a href="#ai" data-t="n.ai">AI projects</a><a href="#experience" data-t="n.exp">Experience</a><a href="#skills" data-t="n.skills">Skills</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a>
+  <a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#ai" data-t="n.ai">AI projects</a><a href="#work" data-t="n.work">Projects</a><a href="#experience" data-t="n.exp">Experience</a><a href="#skills" data-t="n.skills">Skills</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a>
  </nav>
  <div class="status">
   <div><span class="dot"></span><span data-t="s.open">Open to Werkstudent and full-time roles</span></div>
@@ -251,7 +251,7 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
  </div>
 </aside>
 <header class="top"><a class="mark" href="#top"><img src="img/portrait.jpg" alt=""><span>Hassan Ghaffar</span></a>
- <nav><a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#work" data-t="n.work">Projects</a><a href="#ai" data-t="n.ai2">AI</a><a href="#experience" data-t="n.exp">Experience</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a></nav>
+ <nav><a href="#about" data-t="n.about">About</a><a href="#certs" data-t="n.certs">Certificates</a><a href="#ai" data-t="n.ai2">AI</a><a href="#work" data-t="n.work">Projects</a><a href="#experience" data-t="n.exp">Experience</a><a href="#languages" data-t="n.lang">Languages</a><a href="#contact" data-t="n.contact">Contact</a></nav>
  <div class="lsw" role="group" aria-label="Language / Sprache"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div></header>
 
 <main>
@@ -301,18 +301,18 @@ footer{margin-left:232px;position:relative;z-index:2;padding:28px max(clamp(20px
  </div>
 </section>
 
-<section id="work" data-shape="1">
- <span class="label rv" data-t="w.label">Projects</span>
- <h2 class="serif rv" data-t="w.h">Selected <em>projects</em></h2>
- <div class="rows" id="rows"></div>
-</section>
-
-<section id="ai" data-shape="2">
+<section id="ai" data-shape="1">
  <span class="label rv" data-t="ai.label">AI projects</span>
  <h2 class="serif rv" data-t="ai.h">Things I've built <em>with LLMs</em></h2>
  <p class="lead rv" data-t="ai.lead">Client work and personal projects.</p>
  <div class="grid" id="aigrid"></div>
  <a class="btn ghall rv" href="https://github.com/hassan52230?tab=repositories" target="_blank" rel="noopener" data-t="g.all">All my code on GitHub ↗</a>
+</section>
+
+<section id="work" data-shape="2">
+ <span class="label rv" data-t="w.label">Projects</span>
+ <h2 class="serif rv" data-t="w.h">Selected <em>projects</em></h2>
+ <div class="rows" id="rows"></div>
 </section>
 
 <section id="experience" data-shape="3">
@@ -393,6 +393,7 @@ const work=[["Faysal Bank","Customer 360 lead management","I led a team of 7 tha
 ["PwC","Financial reporting automation","Automated American Express financial reporting end to end with Python and Power Automate.","Power Automate"]];
 const ai=[["Personal project","Document assistant (RAG)","A chatbot for internal PDFs. It splits them into chunks, stores embeddings in ChromaDB and answers from the matching passages.","RAG, ChromaDB"],
 ["Personal project","Invoice and receipt extraction","Reads PDFs, scans and phone photos and extracts the vendor, dates, line items, tax and totals. If the totals don't add up it tries again, and if that fails a person reviews it. Approved results export to CSV.","Human review"],
+["Internal project","IT helpdesk agent in Microsoft Teams","Employees describe IT problems in plain language. The agent answers simple ones from the IT knowledge base with a link to the source, asks when something is unclear, and otherwise creates a ticket with a summary and routes it to the right team.","Teams, RAG, ticket routing"],
 ["IMPEL","AI web scraping platform","A low-code scraper. LLM agents with tool calling read each site and pull out the data.","95% extraction accuracy"],
 ["Power Platform","Copilot for Dataverse","Microsoft Copilot inside a Power Apps solution. People ask questions in plain language and get answers from a fixed set of Dataverse tables.","Copilot, Dataverse"]];
 const skills=[["AI & LLM","LLM agents,RAG,LangChain,LangGraph,OpenAI API,Azure OpenAI,MCP,Embeddings,Vector databases,ChromaDB,Hugging Face,Tool calling,Prompt engineering"],["Frontend","TypeScript,Angular,React,Next.js,Tailwind,Storybook,D3.js"],["Backend & data","Node.js,Python,FastAPI,PostgreSQL,MongoDB,Snowflake,Kafka,Azure Fabric"],["Cloud & DevOps","Azure,Azure Functions,AWS,Docker,Kubernetes,Terraform,GitHub Actions"]];
@@ -441,6 +442,7 @@ const workDE=[["Faysal Bank","Customer-360-Lead-Management","Ich habe ein sieben
 ["PwC","Automatisiertes Finanzreporting","Das Finanzreporting für American Express läuft mit Python und Power Automate von Anfang bis Ende automatisch.","Power Automate"]];
 const aiDE=[["Eigenes Projekt","Dokumentenassistent (RAG)","Ein Chatbot für interne PDFs. Er zerlegt sie in Abschnitte, speichert Embeddings in ChromaDB und antwortet anhand der passenden Stellen.","RAG, ChromaDB"],
 ["Eigenes Projekt","Rechnungen und Belege auslesen","Liest PDFs, Scans und Handyfotos und erkennt Lieferant, Datum, Positionen, Steuer und Summen. Stimmen die Summen nicht, gibt es einen zweiten Versuch, danach prüft ein Mensch. Freigegebene Ergebnisse gehen als CSV raus.","Manuelle Prüfung"],
+["Internes Projekt","IT-Helpdesk-Agent in Microsoft Teams","Mitarbeitende beschreiben IT-Probleme in Alltagssprache. Der Agent beantwortet einfache Fälle aus der IT-Wissensdatenbank mit Link zur Quelle, fragt bei Unklarheiten nach und legt sonst ein Ticket mit Zusammenfassung an, das an das richtige Team geht.","Teams, RAG, Ticket-Routing"],
 ["IMPEL","KI-Plattform für Web-Scraping","Ein Low-Code-Scraper. LLM-Agenten mit Tool Calling lesen jede Website und ziehen die Daten heraus.","95 % Extraktionsgenauigkeit"],
 ["Power Platform","Copilot für Dataverse","Microsoft Copilot in einer Power-Apps-Lösung. Man stellt Fragen in Alltagssprache und bekommt Antworten aus festgelegten Dataverse-Tabellen.","Copilot, Dataverse"]];
 const skillsDE=["KI & LLM","Frontend","Backend & Daten","Cloud & DevOps"];
