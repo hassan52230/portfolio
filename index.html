@@ -91,6 +91,7 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .row p{margin:0;color:#afbcc8;font-size:15px}
 .row.feat:hover{padding-left:0}
 .c360{grid-column:1/-1;margin-top:22px;overflow:hidden;--cw:min(560px,74vw);outline:none}
+.card.deck{grid-column:1/-1;container-type:inline-size}.card .c360{--cw:min(560px,84cqi);margin-top:18px}
 .stage{position:relative;height:calc(var(--cw)*.6);perspective:1600px;touch-action:pan-y}
 .ring{position:absolute;left:50%;top:50%;width:var(--cw);height:calc(var(--cw)*.49);margin:calc(var(--cw)*-.245) 0 0 calc(var(--cw)*-.5);transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .slide{position:absolute;inset:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b1118;cursor:pointer;backface-visibility:hidden;transition:filter .6s,border-color .4s,box-shadow .4s;filter:brightness(.4) saturate(.6)}
@@ -114,6 +115,7 @@ h2{font-size:clamp(40px,5.6vw,72px);line-height:1;margin:0 0 20px;text-wrap:bala
 .card .fact{margin-top:auto;font-size:13px;color:var(--gold);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
 .gh{font-size:13px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(94,230,208,.35);white-space:nowrap;position:relative;z-index:1}.gh:hover{border-color:var(--gold)}
 .row .gh{margin-left:12px}
+
 .ghall{margin-top:28px}
 /* experience */
 .tl{margin-top:44px;display:grid;gap:22px;position:relative;padding-left:clamp(64px,15vw,210px)}
@@ -384,6 +386,8 @@ const work=[["Faysal Bank","Customer 360 lead management","I led a team of 7 tha
 ["Etisalat","Accrual tracking portal","Moved multi-level approvals and team messages into one portal. Manual work dropped by 50%.","50% less manual work"],
 ["British American Tobacco","Price elasticity platform","I moved compute-heavy pricing algorithms to Azure Functions and built Plotly dashboards for the analysts.","Azure Functions"],
 ["PwC","Financial reporting automation","Automated American Express financial reporting end to end with Python and Power Automate.","Power Automate"],
+["E-commerce","Step Above, official Skechers Pakistan store","",""],
+["E-commerce","Shoestreet online shoe store","",""],
 ["Personal project","Reel Rally","A marketplace where brands pay creators for short videos. Brands run campaigns and review the submissions.","Marketplace"],
 ["Personal project","Lab Swipe","Students swipe through research topics to find a supervisor, keep a shortlist and send personalised emails.","Matching"],
 ["University project","Sudoku in x86 assembly","A graphical Sudoku game for DOS, written in x86 assembly using VGA mode 13h.","Assembly"]];
@@ -425,13 +429,15 @@ const DE={
 'l.label':'Sprachen','l.h':'Sprachen, die ich <em>spreche</em>','l.en':'Englisch','l.de':'Deutsch',
 'l.enp':'Fortgeschritten. Ich arbeite seit sieben Jahren auf Englisch mit Kunden und Teams.','l.dep':'Grundkenntnisse, ich lerne weiter.',
 'ct.label':'Kontakt','ct.h':'Sie stellen ein oder haben ein Projekt? <em>Schreiben Sie mir.</em>','ct.mail':'E-Mail schreiben',
-'g.code':'Code auf GitHub','g.all':'Mein ganzer Code auf GitHub ↗',
+'g.code':'Code auf GitHub','g.live':'Live-Seite','g.all':'Mein ganzer Code auf GitHub ↗',
 'lb.x':'Schließen ✕','c360':'Bildschirm'};
 const workDE=[["Faysal Bank","Customer-360-Lead-Management","Ich habe ein siebenköpfiges Team geleitet, das diese Lead-Management-Plattform gebaut hat. Sie wurde in allen 900 Filialen eingeführt.","900 Filialen"],
 ["Adamjee Insurance","KYC-Identitätsprüfung","Automatisiert Identitätsprüfungen und Datenabfragen, damit der Versicherer die regulatorischen Vorgaben erfüllt. Auf IIS in UAT und Produktion ausgerollt.","Regulatorik"],
 ["Etisalat","Portal für Rückstellungen","Mehrstufige Freigaben und Teamnachrichten laufen jetzt über ein Portal. Der manuelle Aufwand sank um 50 %.","50 % weniger Handarbeit"],
 ["British American Tobacco","Plattform für Preiselastizität","Ich habe rechenintensive Preisalgorithmen in Azure Functions verlagert und Plotly-Dashboards für die Analysten gebaut.","Azure Functions"],
 ["PwC","Automatisiertes Finanzreporting","Das Finanzreporting für American Express läuft mit Python und Power Automate von Anfang bis Ende automatisch.","Power Automate"],
+["E-Commerce","Step Above, offizieller Skechers-Shop für Pakistan","",""],
+["E-Commerce","Shoestreet, Online-Schuhgeschäft","",""],
 ["Eigenes Projekt","Reel Rally","Ein Marktplatz, auf dem Marken Creator für kurze Videos bezahlen. Marken starten Kampagnen und prüfen die Einreichungen.","Marktplatz"],
 ["Eigenes Projekt","Lab Swipe","Studierende wischen durch Forschungsthemen, um eine Betreuung zu finden, führen eine Merkliste und verschicken persönliche E-Mails.","Matching"],
 ["Uni-Projekt","Sudoku in x86-Assembler","Ein grafisches Sudoku für DOS, geschrieben in x86-Assembler im VGA-Modus 13h.","Assembler"]];
@@ -450,36 +456,49 @@ const ico={"LLM agents":"agents","RAG":"rag","LangChain":"langchain","LangGraph"
 "Node.js":"nodedotjs","Python":"python","FastAPI":"fastapi","PostgreSQL":"postgresql","MongoDB":"mongodb","Snowflake":"snowflake","Kafka":"apachekafka","Azure Fabric":"fabric",
 "Azure":"microsoftazure","Azure Functions":"azurefunctions","AWS":"amazonaws","Docker":"docker","Kubernetes":"kubernetes","Terraform":"terraform","GitHub Actions":"githubactions"};
 const $=s=>document.querySelector(s);
-const repos={w5:'reel-rally',w6:'lab-swipe',w7:'university-project-sudoku-assembly',a1:'pdf-rag-chatbot',a3:'invoice-processing-agent',a4:'call-pickle',a5:'AI-Agent-WebScrapper'};
+const repos={w7:'reel-rally',w8:'lab-swipe',w9:'university-project-sudoku-assembly',a1:'pdf-rag-chatbot',a3:'invoice-processing-agent',a4:'call-pickle',a5:'AI-Agent-WebScrapper'};
 const gh=k=>repos[k]?`<a class="gh" href="https://github.com/hassan52230/${repos[k]}" target="_blank" rel="noopener"><span data-t="g.code">Code on GitHub</span> ↗</a>`:'';
+// screenshots and live links for the e-commerce projects
+const shops={w5:['https://stepabove.pk',[["img/stepabove-home.webp","Step Above home page with the Skechers campaign banner","Startseite von Step Above mit dem Skechers-Kampagnenbanner"],["img/stepabove-products.webp","Featured products with prices and colour options","Empfohlene Produkte mit Preisen und Farben"]]],
+ w6:['https://shoestreet.pk',[["img/shoestreet-home.webp","Shoestreet home page with the campaign banner","Startseite von Shoestreet mit Kampagnenbanner"],["img/shoestreet-new-in.webp","New In collection with stock filter and sorting","Neuheiten mit Verfügbarkeitsfilter und Sortierung"],["img/shoestreet-men.webp","Men's campaign page","Kampagnenseite für Herren"]]]};
+const shop=k=>shops[k]?`<a class="gh" href="${shops[k][0]}" target="_blank" rel="noopener"><span data-t="g.live">Live site</span> ↗</a>`:'';
 const c360=[["img/c360-customer.jpg","Customer 360: one view of a customer's details, balances, products and complaints (customer data blurred)"],["img/c360-products.jpg","Current products and services, shown as cards"],["img/c360-performance.jpg","Performance management dashboard for relationship officers"],["img/c360-distribution.jpg","Distribution head dashboard with deposit mix and trends"],["img/c360-flows.jpg","Daily inflow and outflow dashboard"]];
-const c360html=`<div class="c360" tabindex="-1"><div class="stage"><div class="ring">${c360.map((c,i)=>`<button class="slide" type="button" data-i="${i}" aria-label="${c[1]}"><img src="${c[0]}" alt="${c[1]}" loading="lazy"></button>`).join('')}</div></div>
+// 3D screenshot carousels: [image, English caption, German caption]
+const demo=' · offline demo, test LLM',demoDE=' · Offline-Demo, Test-LLM';
+const decks={c360:c360.map((c,i)=>[c[0],c[1],c360DE[i]]),w5:shops.w5[1],w6:shops.w6[1],
+ // screenshots taken by running each GitHub project locally
+ w7:[["img/reel-rally-1.jpg","Creators browse open campaigns by platform and category","Creator durchsuchen offene Kampagnen nach Plattform und Kategorie"],["img/reel-rally-2.jpg","Campaign brief with pay per approved video, and the video submission form","Kampagnenbriefing mit Vergütung pro freigegebenem Video und Formular zum Einreichen"],["img/reel-rally-3.jpg","Brands review submissions and download a payout report","Marken prüfen Einreichungen und laden einen Auszahlungsbericht herunter"],["img/reel-rally-4.jpg","Brands create a new campaign","Marken legen eine neue Kampagne an"]],
+ w8:[["img/lab-swipe-1.jpg","Student profile with CV and research interests","Studierendenprofil mit Lebenslauf und Forschungsinteressen"],["img/lab-swipe-2.jpg","Swipe through supervisors, best matches first","Betreuende durchwischen, beste Übereinstimmung zuerst"],["img/lab-swipe-3.jpg","Shortlist with contact status","Merkliste mit Kontaktstatus"],["img/lab-swipe-4.jpg","Personalised email draft to a supervisor","Persönlicher E-Mail-Entwurf an eine Betreuungsperson"]],
+ w9:[["img/sudoku-1.jpg","An easy puzzle running in DOSBox","Ein leichtes Rätsel in DOSBox"],["img/sudoku-2.jpg","Hints, wrong digits in red and a progress bar","Hinweise, falsche Ziffern in Rot und ein Fortschrittsbalken"]],
+ a1:[["img/rag-1.jpg","An indexed PDF in the sidebar, ready for questions"+demo,"Ein indiziertes PDF in der Seitenleiste, bereit für Fragen"+demoDE],["img/rag-2.jpg","An answer with a page-level citation to its source"+demo,"Eine Antwort mit seitengenauer Quellenangabe"+demoDE]],
+ a3:[["img/invoice-1.jpg","Fields extracted from a German invoice, auto-approved"+demo,"Aus einer deutschen Rechnung ausgelesene Felder, automatisch freigegeben"+demoDE],["img/invoice-2.jpg","Review queue: the totals don't add up, so a person checks it"+demo,"Prüfliste: Die Summen stimmen nicht, also prüft ein Mensch"+demoDE],["img/invoice-3.jpg","LLMOps metrics: approval rate, cost and latency"+demo,"LLMOps-Kennzahlen: Freigabequote, Kosten und Latenz"+demoDE]]};
+const deck=k=>`<div class="c360" tabindex="-1" data-k="${k}"><div class="stage"><div class="ring">${decks[k].map((c,i)=>`<button class="slide" type="button" data-i="${i}" aria-label="${c[1]}"><img src="${c[0]}" alt="${c[1]}" loading="lazy"></button>`).join('')}</div></div>
 <div class="cctl"><button type="button" class="cbtn" data-d="-1" aria-label="Previous screen">←</button><p class="ccap" aria-live="polite"></p><span class="cnum"></span><button type="button" class="cbtn" data-d="1" aria-label="Next screen">→</button></div></div>`;
+const deckOf=i=>i===0?deck('c360'):decks['w'+i]?deck('w'+i):'';
 workDE.forEach((w,i)=>w.forEach((x,j)=>DE[`w${i}.${j}`]=x));aiDE.forEach((w,i)=>w.forEach((x,j)=>DE[`a${i}.${j}`]=x));skillsDE.forEach((x,i)=>DE['sk'+i]=x);
-$('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div><p data-t="w${i}.2">${w[2]}</p><span class="chip" data-t="w${i}.3">${w[3]}</span>${gh('w'+i)}</div>${i?'':c360html}</article>`).join('');
-$('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact"><span data-t="a${i}.3">${w[3]}</span>${gh('a'+i)}</div></article>`).join('');
+$('#rows').innerHTML=work.map((w,i)=>`<article class="row rv${i?'':' feat'}"><div class="who" data-t="w${i}.0">${w[0]}</div><h3 data-t="w${i}.1">${w[1]}</h3><div>${w[2]?`<p data-t="w${i}.2">${w[2]}</p>`:''}${w[3]?`<span class="chip" data-t="w${i}.3">${w[3]}</span>`:''}${gh('w'+i)}${shop('w'+i)}</div>${deckOf(i)}</article>`).join('');
+$('#aigrid').innerHTML=ai.map((w,i)=>`<article class="card rv${decks['a'+i]?' deck':''}"><div class="who" data-t="a${i}.0">${w[0]}</div><h3 data-t="a${i}.1">${w[1]}</h3><p data-t="a${i}.2">${w[2]}</p><div class="fact"><span data-t="a${i}.3">${w[3]}</span>${gh('a'+i)}</div>${decks['a'+i]?deck('a'+i):''}</article>`).join('');
 $('#skillgrid').innerHTML=skills.map((s,i)=>`<div class="panel rv"><h3 data-t="sk${i}">${s[0]}</h3><div class="chips">${s[1].split(',').map(x=>`<span>${ico[x]?`<img src="img/icons/${ico[x]}.svg" alt="" width="16" height="16" loading="lazy">`:''}${x}</span>`).join('')}</div></div>`).join('');
 
 const lb=$('#lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
 let drag={moved:false};
-const capOf=k=>lang==='de'?c360DE[k]:c360[k][1];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b||drag.moved)return;const c=lang==='de'&&b.dataset.capDe||b.dataset.cap;lbImg.src=b.dataset.src;lbImg.alt=c;lbCap.textContent=c;try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
 lb.querySelector('.x').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-{const box=$('.c360'),ring=box.querySelector('.ring'),slides=[...box.querySelectorAll('.slide')],n=slides.length,cap=box.querySelector('.ccap'),num=box.querySelector('.cnum');
+document.querySelectorAll('.c360').forEach(box=>{const D=decks[box.dataset.k],capOf=k=>lang==='de'?D[k][2]:D[k][1],ring=box.querySelector('.ring'),slides=[...box.querySelectorAll('.slide')],n=slides.length,cap=box.querySelector('.ccap'),num=box.querySelector('.cnum');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let pos=0,timer=null,hover=false,seen=false,R=0;
  const cur=()=>((pos%n)+n)%n;
  function layout(){const w=slides[0].offsetWidth;R=Math.round(w/2/Math.tan(Math.PI/n))+40;slides.forEach((el,k)=>el.style.transform=`rotateY(${k*360/n}deg) translateZ(${R}px)`);show()}
  function show(){ring.style.transform=`translateZ(${-R}px) rotateY(${-pos*360/n}deg)`;const c=cur();slides.forEach((el,k)=>{el.classList.toggle('on',k===c);el.tabIndex=k===c?0:-1});cap.textContent=capOf(c);num.textContent=`${c+1} / ${n}`}
  function go(d){pos+=d;show()}
  function auto(){clearInterval(timer);if(still)return;timer=setInterval(()=>{if(!hover&&seen&&!lb.open)go(1)},3800)}
- slides.forEach(el=>el.addEventListener('click',()=>{const k=+el.dataset.i,c=cur();if(k===c){lbImg.src=c360[k][0];lbImg.alt=capOf(k);lbCap.textContent=capOf(k);try{lb.showModal()}catch(e){lb.setAttribute('open','')}}else{let d=(k-c+n)%n;if(d>n/2)d-=n;go(d)}auto()}));
+ slides.forEach(el=>el.addEventListener('click',()=>{const k=+el.dataset.i,c=cur();if(k===c){lbImg.src=D[k][0];lbImg.alt=capOf(k);lbCap.textContent=capOf(k);try{lb.showModal()}catch(e){lb.setAttribute('open','')}}else{let d=(k-c+n)%n;if(d>n/2)d-=n;go(d)}auto()}));
  box.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.d);auto()}));
  box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);auto()}if(e.key==='ArrowLeft'){go(-1);auto()}});
  box.addEventListener('pointerenter',()=>hover=true);box.addEventListener('pointerleave',()=>hover=false);
  let sx=null;box.querySelector('.stage').addEventListener('pointerdown',e=>sx=e.clientX);box.querySelector('.stage').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){go(e.clientX<sx?1:-1);auto()}sx=null});
  const cio=new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.3});cio.observe(box);
- const cro=new ResizeObserver(layout);cro.observe(box);layout();auto();onLang.push(show)}
+ const cro=new ResizeObserver(layout);cro.observe(box);layout();auto();onLang.push(show)});
 // certificate rows: continuous glide, arrows step one card, drag or swipe to move
 document.querySelectorAll('.cshow').forEach(box=>{const tr=box.querySelector('.ctrack'),strip=box.querySelector('.cstrip'),orig=[...strip.children],n=orig.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(n<2){box.classList.add('one');return}
@@ -643,7 +662,7 @@ geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('
 const uni={uTime:{value:0},uPx:{value:1},uAlpha:{value:1},uScan:{value:1},uLit:{value:1},uMouse:{value:new THREE.Vector3(9,9,9)},uMStr:{value:0}};
 const DISP=`uniform float uTime,uLit,uMStr;uniform vec3 uMouse;
  vec3 disp(vec3 p,float sd,float fl,out float fade){p+=.012*vec3(sin(uTime*1.3+sd*40.),cos(uTime*1.1+sd*30.),sin(uTime*.9+sd*20.));
-  float tr=.006+.022*pow(max(0.,sin(uTime*1.3+p.y*1.5)),12.);p+=uLit*tr*vec3(sin(uTime*31.+sd*91.),cos(uTime*27.+sd*57.),sin(uTime*29.+sd*73.));
+  float tr=.006+.022*pow(max(0.,sin(uTime*1.3+p.y*1.5)),12.);p.x+=uLit*tr*sin(uTime*31.+sd*91.);
   float f=fract(uTime*.06+sd*7.);fade=1.-fl*f;p+=fl*uLit*(vec3(.9,.55,-.6)*f*f*1.8+.06*vec3(sin(sd*50.+uTime),cos(sd*23.+uTime*.7),cos(sd*31.+uTime)));
   vec3 d=p-uMouse;float L=length(d);p+=d/(L+.001)*smoothstep(.55,0.,L)*.24*uMStr*uLit;return p;}`;
 const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -664,6 +683,22 @@ const pts=new THREE.Points(geo,mat),grp=new THREE.Group();grp.add(pts);scene.add
   vertexShader:DISP+`attribute float aSeed;varying float vA;void main(){float fade;vec3 p=disp(position,aSeed,0.,fade);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);vA=.5+.5*sin(uTime*1.7+aSeed*40.);}`,
   fragmentShader:`uniform float uLit,uAlpha;varying float vA;void main(){gl_FragColor=vec4(.37,.9,.82,vA*vA*.32*uLit*uAlpha);}`});
  grp.add(new THREE.LineSegments(lg,lm))}
+// aura: soft cyan heat that rises off the whole head and shoulders while the head is showing
+if(!reduce){const H=shapes[0],A=4800,ap=new Float32Array(A*3),an=new Float32Array(A*3),as=new Float32Array(A),e=1e-3;let n=0;
+ while(n<A){const i=(rnd()*N)|0;if(kind[i]>1)continue;const x=H[i*3],y=H[i*3+1]-.2,z=H[i*3+2];
+  const d=head(x,y,z),gx=head(x+e,y,z)-d,gy=head(x,y+e,z)-d,gz=head(x,y,z+e)-d,g=Math.hypot(gx,gy,gz)||1;
+  ap.set([x,y+.2,z],n*3);an.set([gx/g,gy/g,gz/g],n*3);as[n]=rnd();n++}
+ const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.BufferAttribute(ap,3));ag.setAttribute('aN',new THREE.BufferAttribute(an,3));ag.setAttribute('aSeed',new THREE.BufferAttribute(as,1));
+ grp.add(new THREE.Points(ag,new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`uniform float uTime,uPx,uLit;attribute vec3 aN;attribute float aSeed;varying float vA;varying float vT;
+  void main(){float t=fract(uTime*(.16+aSeed*.18)+aSeed*13.7);
+   vec3 p=position+aN*(.02+t*.16);p.y+=t*(.45+.8*t);
+   float w=t*t*.14;p.x+=w*(sin(uTime*2.6+aSeed*40.+p.y*6.)+.5*sin(uTime*4.4+p.y*13.+aSeed*9.));
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+   gl_PointSize=(2.5+10.*t)*uPx*(6.5/-mv.z);vT=t;
+   vA=smoothstep(0.,.12,t)*pow(1.-t,1.6)*(1.-.5*smoothstep(.2,.9,aN.z))*(.75+.25*sin(uTime*9.+aSeed*70.))*uLit;}`,
+  fragmentShader:`uniform float uAlpha;varying float vA;varying float vT;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
+   gl_FragColor=vec4(mix(vec3(.85,1.,.97),vec3(.37,.9,.82),smoothstep(0.,.5,vT)),exp(-d*d*12.)*vA*uAlpha*.4);}`})))}
 
 let W=0,H=0;function resize(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();uni.uPx.value=Math.min(devicePixelRatio,2)*Math.min(1.4,Math.max(.8,H/800))}
 const ro=new ResizeObserver(resize);ro.observe(document.documentElement);resize();
@@ -685,7 +720,7 @@ function greet(){if(target!==0){stage='done';return}stage='hallo';show('Hallo!',
 setTimeout(greet,1400);
 onLang.push(()=>{if(stage==='rest')rest()})
 
-let cur=0,from=new Float32Array(pos),t0=-1,spin=0,last=performance.now();
+let cur=0,from=new Float32Array(pos),t0=-1,spin=0,last=performance.now(),shakeX=0;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uni.uTime.value=now/1000;
  if(target!==cur&&t0<0){from.set(pos);t0=now}
@@ -694,6 +729,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uni.uTime.va
    for(let j=0;j<3;j++){const q=i*3+j;pos[q]=from[q]+(to[q]-from[q])*k+b*Math.sin(s*90+j*2.1)*.35}}
   geo.attributes.position.needsUpdate=true;if(T>=1){t0=-1;cur=target}}
  mouse.sx+=(mouse.x-mouse.sx)*.05;mouse.sy+=(mouse.y-mouse.sy)*.05;
+ grp.position.x-=shakeX;
  const isHead=target===0,wide=W>900,vw=2*6*Math.tan(17.5*Math.PI/180)*cam.aspect;
  const tx=isHead&&wide?vw*.27:wide?vw*.17:0;grp.scale.setScalar(wide?(isHead?.92:1):.62*Math.min(1.4,W/H*2.2));grp.position.y=wide?0:.35;grp.position.x+=(tx-grp.position.x)*.04;
  if(!reduce)spin+=dt*(isHead?0:.12);
@@ -703,7 +739,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;uni.uTime.va
  mv3.set(mouse.x,-mouse.y,.5).unproject(cam);mdir.copy(mv3).sub(cam.position).normalize();mv3.copy(cam.position).addScaledVector(mdir,-cam.position.z/mdir.z);
  grp.updateMatrixWorld();grp.worldToLocal(mv3);mv3.z=.6;uni.uMouse.value.copy(mv3);
  uni.uMStr.value+=((!reduce&&now-mouse.t<2500?1:0)-uni.uMStr.value)*.06;
- const talking=talkT>0&&now-talkT<1400;grp.scale.y*=talking&&!reduce?1+Math.abs(Math.sin((now-talkT)/70))*.025:1;
+ const talking=talkT>0&&now-talkT<1400;shakeX=talking&&!reduce?Math.sin((now-talkT)/45)*.03*(1-(now-talkT)/1400):0;grp.position.x+=shakeX;
  if(target!==0&&stage!=='done'&&stage!==''){stopIntro();stage='done';hal.classList.remove('on')}
  if(wide&&hal.classList.contains('on')){const lg=hal.classList.contains('long');lg?hv.set(0,-1.25,.6):hv.set(-.35,-.1,.85);grp.localToWorld(hv);hv.project(cam);const x=(hv.x*.5+.5)*W,y=(-hv.y*.5+.5)*H;hal.style.transform=lg?`translate(${x}px,${y}px) translate(-50%,0)`:`translate(${x}px,${y}px) translate(-100%,-100%)`}
  renderer.render(scene,cam);requestAnimationFrame(frame)}
